@@ -1,0 +1,109 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.30-smzdmads"
+  name: "什么值得买去广告@ddgksf2013 应用净化"
+mitm:
+  hostnames:
+    - "app-api.smzdm.com"
+    - "*.zdmimg.com"
+    - "homepage-api.smzdm.com"
+    - "haojia-api.smzdm.com"
+    - "haojia.m.smzdm.com"
+    - "baike-api.smzdm.com"
+    - "s-api.smzdm.com"
+    - "zhiyou.m.smzdm.com"
+http-rewrites:
+  - match: "^https?:\\/\\/haojia\\.m\\.smzdm\\.com\\/detail_modul\\/other_modul"
+    action: reject
+    response: 200
+  - match: "^https?:\\/\\/haojia\\.m\\.smzdm\\.com\\/detail_modul\\/user_related_modul"
+    action: reject
+    response: 200
+  - match: "^https?:\\/\\/haojia\\.m\\.smzdm\\.com\\/detail_modul\\/wiki_related_modul"
+    action: reject
+    response: 200
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js"
+scripts:
+  - id: s1
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/s-api.smzdm\\.com\\/sou\\/search_default_keyword"
+    requires-body: true
+    timeout: 10
+  - id: s2
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/app-api\\.smzdm\\.com\\/util\\/loading"
+    requires-body: true
+    timeout: 10
+  - id: s3
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/.*zdmimg\\.com\\/cpm\\/api\\/v\\d\\/advert_distribution\\/get_all_advertise"
+    requires-body: true
+    timeout: 10
+  - id: s4
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/homepage-api\\.smzdm\\.com\\/v3\\/home"
+    requires-body: true
+    timeout: 10
+  - id: s5
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/haojia-api\\.smzdm\\.com\\/home\\/list"
+    requires-body: true
+    timeout: 10
+  - id: s6
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/haojia\\.m\\.smzdm\\.com\\/detail_modul\\/article_releated_modul"
+    requires-body: true
+    timeout: 10
+  - id: s7
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/baike-api\\.smzdm\\.com\\/home_v3\\/list"
+    requires-body: true
+    timeout: 10
+  - id: s8
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/s-api\\.smzdm\\.com\\/sou\\/list_v10"
+    requires-body: true
+    timeout: 10
+  - id: s9
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/s-api\\.smzdm\\.com\\/sou\\/filter\\/tags\\/hot_tags"
+    requires-body: true
+    timeout: 10
+  - id: s10
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/zhiyou\\.m\\.smzdm\\.com\\/user\\/vip\\/ajax_get_banner"
+    requires-body: true
+    timeout: 10
