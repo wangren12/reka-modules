@@ -1,0 +1,81 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.14-spotify"
+  name: "Spotify Premium"
+  desc: "转自 Reukix/ukix(2026-11-11)：适配 Spotify 9.1.98 Nebula / Remote Config 接口及 Casita 首页去广告。启用后请重登 Spotify。"
+  author: "小龙女她爸"
+mitm:
+  hostnames:
+    - "spclient.wg.spotify.com"
+    - "*spclient.spotify.com"
+    - "*-spclient.wg.spotify.com"
+rules:
+  - "AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,UDP)),reject"
+  - "DOMAIN,aet.spotify.com,reject"
+http-rewrites:
+  - match: "^https:\\/\\/(spclient\\.wg|.*-spclient)\\.spotify\\.com(:443)?\\/pendragon"
+    action: reject
+  - match: "^https:\\/\\/.*-spclient\\.spotify\\.com(:443)?\\/pam-view-service\\/"
+    action: reject
+  - match: "^https:\\/\\/.*37i9dQZF1EYkqdzj48dyYq"
+    action: reject
+header-rewrites:
+  - match: "^https:\\/\\/(?:[A-Za-z0-9-]+-)?spclient(?:\\.wg)?\\.spotify\\.com(?::443)?\\/(?:user-customization-service\\/v1\\/customize|nebula\\/v1\\/configuration\\/attributes|remote-config-resolver\\/v3\\/configuration)\\/?(?:\\?[^#]*)?$"
+    phase: request
+    op: del
+    name: "if-none-match"
+map-local:
+  - match: "^https:\\/\\/(.*-spclient\\.spotify\\.com(:443)?|spclient\\.wg\\.spotify\\.com)\\/gabo-receiver-service"
+    data-type: text
+    status-code: 200
+    data: ""
+    headers:
+      "Cache-Control": "no-cache"
+      "Content-Length": "0"
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-home.js?v=0e4692c6dc47"
+  src2:
+    url: "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-search.js"
+  src3:
+    url: "https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/Scripts/Spotify/spot-NoScrollAd.js"
+  src4:
+    url: "https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/Spotify-proto.js"
+scripts:
+  - id: s1
+    name: "spotify-home"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https:\\/\\/(?:[A-Za-z0-9-]+-)?spclient(?:\\.wg)?\\.spotify\\.com(?::443)?\\/casita\\/v1\\/home\\/default\\/?(?:\\?[^#]*)?$"
+    requires-body: true
+    binary-body-mode: true
+    max-size: -1
+  - id: s2
+    name: "spotify-search"
+    on: "http-response"
+    api: "legacy"
+    source: "src2"
+    pattern: "^https:\\/\\/(spclient\\.wg\\.spotify\\.com|.*-spclient\\.spotify\\.com(:443)?)\\/browsita\\/v.\\/browse"
+    requires-body: true
+    binary-body-mode: true
+    max-size: -1
+  - id: s3
+    name: "spotify-scroll"
+    on: "http-response"
+    api: "legacy"
+    source: "src3"
+    pattern: "^https:\\/\\/(spclient\\.wg\\.spotify\\.com|.*-spclient\\.spotify\\.com(:443)?)\\/scrollsita\\/v.\\/scroll\\/spotify"
+    requires-body: true
+    binary-body-mode: true
+    max-size: -1
+  - id: s4
+    name: "spotify-proto"
+    on: "http-response"
+    api: "legacy"
+    source: "src4"
+    pattern: "^https:\\/\\/(?:[A-Za-z0-9-]+-)?spclient(?:\\.wg)?\\.spotify\\.com(?::443)?\\/(?:bootstrap\\/v1\\/bootstrap|user-customization-service\\/v1\\/customize|nebula\\/v1\\/configuration\\/attributes|remote-config-resolver\\/v3\\/configuration)\\/?(?:\\?[^#]*)?$"
+    requires-body: true
+    binary-body-mode: true
+    max-size: -1
