@@ -1,0 +1,8 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.27-skip-proxy-lists"
+  name: "Skip Proxy And Real-IP Lists"
+  desc: "跳过部分应用的代理检测"
+rules:
+  - "DOMAIN,msmp.abchina.com.cn,reject"
