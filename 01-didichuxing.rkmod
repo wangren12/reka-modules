@@ -1,0 +1,118 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.01-didichuxing"
+  name: "滴滴出行"
+  author: "怎么肥事"
+mitm:
+  hostnames:
+    - "117.51.168.*"
+    - "113.46.225.*"
+    - "common.diditaxi.com.cn"
+    - "freight.xiaojukeji.com"
+    - "daijia.kuaidadi.com"
+    - "162.14.157.*"
+    - "ct.xiaojukeji.com"
+    - "res.xiaojukeji.com"
+    - "conf.diditaxi.com.cn"
+    - "api.udache.com"
+    - "123.207.209.*"
+    - "112.53.55.225"
+    - "120.241.142.*"
+    - "120.241.143.*"
+    - "116.85.*"
+    - "139.199.240.84"
+    - "mapi.xiaojukeji.com"
+    - "manhattan.webapp.xiaojukeji.com"
+    - "ddpay.xiaojukeji.com"
+rules:
+  - "DOMAIN,gwp.xiaojukeji.com,reject"
+  - "IP-CIDR,139.199.244.6/32,reject"
+  - "IP-CIDR,113.46.225.9/32,reject"
+  - "IP-CIDR,139.199.244.7/32,reject"
+  - "IP-CIDR,113.46.225.8/32,reject"
+  - "IP-CIDR,123.207.209.39/32,reject"
+  - "IP-CIDR,123.207.209.60/32,reject"
+  - "IP-CIDR,139.199.240.15/32,reject"
+  - "IP-CIDR,139.199.240.12/32,reject"
+  - "IP-CIDR,116.85.3.37/32,reject"
+  - "IP-CIDR,162.14.157.2/32,reject"
+  - "IP-CIDR,162.14.157.24/32,reject"
+  - "IP-CIDR,116.85.1.0/32,reject"
+  - "IP-CIDR,116.85.1.17/32,reject"
+  - "IP-CIDR,116.85.1.22/32,reject"
+  - "IP-CIDR,116.85.3.25/32,reject"
+http-rewrites:
+  - match: "^https:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/getMulti\\?"
+    action: reject
+    response: dict
+  - match: "^https:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/xpget"
+    action: reject
+    response: dict
+  - match: "^https:\\/\\/ct\\.xiaojukeji\\.com\\/agent\\/v3\\/feeds"
+    action: reject
+    response: dict
+  - match: "^https:\\/\\/freight\\.xiaojukeji\\.com\\/gateway"
+    action: reject
+    response: dict
+  - match: "^https:\\/\\/daijia\\.kuaidadi\\.com:443\\/gateway"
+    action: reject
+    response: dict
+  - match: "^https:\\/\\/api\\.udache\\.com\\/gulfstream\\/watson\\/v1\\/bubble\\/getBubble"
+    action: reject
+    response: dict
+  - match: "^https:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/getInsActivityV2"
+    action: reject
+    response: dict
+  - match: "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/ota\\/na\\/yuantu\\/infoList"
+    action: reject
+    response: dict
+body-rewrites:
+  - match: "^https:\\/\\/res\\.xiaojukeji\\.com\\/resapi\\/activity\\/mget"
+    phase: response
+    jq: "if (type) == \"object\" then (if (.data | type) == \"object\" then .data = {} else . end) else . end"
+  - match: "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/homepage\\/v\\d\\/other\\/fast"
+    phase: response
+    jq: "if (type) == \"object\" then (if (.data | type) == \"object\" then (if (.data.order_cards | type) == \"object\" then .data.order_cards |= del(.marketing_card, .super_banner_card, .car_owner_widget_card, .widget_card) else . end) | (if (.data.disorder_cards | type) == \"object\" then .data.disorder_cards |= del(.communicate_card, .not_login_bottom_bar, .riding_code_card) else . end) | (if (.data.disorder_cards.car_icon.data | type) == \"object\" then .data.disorder_cards.car_icon.data |= del(.icon_info_new_agreement) else . end) else . end) else . end"
+  - match: "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/homepage\\/v\\d\\/other\\/slow"
+    phase: response
+    jq: "if (type) == \"object\" then (if (.data | type) == \"object\" then (if (.data.order_cards | type) == \"object\" then .data.order_cards |= del(.new_loss_banner_card) else . end) else . end) else . end"
+  - match: "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/dynamic\\/conf"
+    phase: response
+    jq: "if (type) == \"object\" then (if (.data | type) == \"object\" then (.data |= del(.bottom_bar)) | (if (.data.dache_card_info | type) == \"object\" then .data.dache_card_info = {} else . end) else . end) else . end"
+  - match: "^https:\\/\\/common\\.diditaxi\\.com\\.cn\\/common\\/v[5-9]\\/usercenter\\/layout"
+    phase: response
+    jq: ".data.layout.order |= map(select(. == \"center_base_info_card\" or . == \"center_order_related_card\" or . == \"center_wallet_finance_card\")) | (.data.instances.center_wallet_finance_card.data.view_info |= map(select(.title == \"优惠卡券\"))) | del(.data.instances.center_marketing_card, .data.instances.center_member_card, .data.instances.center_tool_card, .data.instances.center_widget_list)"
+  - match: "^https:\\/\\/common\\.diditaxi\\.com\\.cn\\/common\\/v\\d\\/usercenter\\/me"
+    phase: response
+    jq: ".data.cards |= (map(select(.title != \"天天领福利\" and .title != \"金融服务\" and .title != \"更多服务\" and .title != \"企业服务\" and .title != \"安全中心\")) | map(if .tag == \"wallet\" then (.items |= map(select(.title == \"优惠券\"))) | (if .card_type == 4 then .bottom_items |= map(select(.title == \"省钱套餐\" or .title == \"出行里程\")) else . end) else . end))"
+  - match: "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/homepage\\/v\\d\\/core"
+    phase: response
+    jq: ".data.order_cards.nav_list_card.data |= map(select(.nav_id == \"dache_anycar\" or .nav_id == \"driverservice\" or .nav_id == \"bike\" or .nav_id == \"carmate\" or .nav_id == \"nav_more_v3\")) | .data.disorder_cards.bottom_nav_list.data |= map(select(.id == \"v6x_home\" or .id == \"home_page\" or .id == \"user_center\")) | .data.disorder_cards.top_nav_list.data.top_nav_info |= map(select(.name != \"旅行\" and .name != \"车主\"))"
+  - match: "^https:\\/\\/api\\.udache\\.com\\/gulfstream\\/pre-sale\\/v1\\/other\\/pGetSceneList"
+    phase: response
+    jq: ".data.scene_list |= map(select(.text != \"优惠商城\")) | .data.show_data |= map(.scene_ids |= map(select(. != \"scene_coupon_mall\")))"
+  - match: "^https:\\/\\/conf\\.diditaxi\\.com\\.cn\\/homepage\\/v1\\/oversea\\/layout"
+    phase: response
+    jq: "del(.data.instances.oversea_main_banner)"
+  - match: "^https:\\/\\/api\\.udache\\.com\\/gulfstream\\/porsche\\/v1\\/dache_homepage_layout"
+    phase: response
+    jq: "del(.data.instances[\"xp-card-01\"])"
+  - match: "^https:\\/\\/api\\.udache\\.com\\/gulfstream\\/passenger-center\\/v2\\/other\\/pInTripLayout"
+    phase: response
+    jq: "del(.data.order_components[8].data) | .data.order_components |= map(select(.name != \"passenger_common_casper\"))"
+  - match: "^https:\\/\\/mapi\\.xiaojukeji\\.com\\/passenger-wallet\\/api\\/v[\\d.]+\\/wallet\\/homepage"
+    phase: response
+    jq: ".data.cardList |= (map(if .mcode == \"index_assets_v6\" then .detailData |= (del(.myCreditLimit) | .discountList |= .[:3] | del(.noticeList)) else . end) | map(select(.mcode == \"index_assets_v6\")))"
+  - match: "^https:\\/\\/manhattan\\.webapp\\.xiaojukeji\\.com\\/zootopia\\/api\\/my-assets\\/get-assets-data"
+    phase: response
+    jq: "del(.data.myQuotaModularRes, .data.assetsData.myQuotaModularRes, .data.banner, .data.assetsData.banner, .data.myGuaranteeModularRes, .data.assetsData.myGuaranteeModularRes)"
+  - match: "^https:\\/\\/manhattan\\.webapp\\.xiaojukeji\\.com\\/zootopia\\/api\\/my-assets\\/module-is-show"
+    phase: response
+    jq: ".data = []"
+  - match: "^https:\\/\\/ddpay\\.xiaojukeji\\.com\\/ddpay\\/api\\/manhattan-small-change\\/get-all-config"
+    phase: response
+    jq: ".data.result = []"
+  - match: "^https:\\/\\/ddpay\\.xiaojukeji\\.com\\/ddpay\\/api\\/manhattan-small-change\\/get-apollo-config"
+    phase: response
+    jq: ".data.result.hideList = []"
