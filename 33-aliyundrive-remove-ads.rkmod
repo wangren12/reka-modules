@@ -1,0 +1,43 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.33-aliyundrive-remove-ads"
+  name: "阿里云盘去广告"
+  desc: "移除首页广告横幅、弹窗和顶部奖励。"
+  author: "RuCu6[https://github.com/RuCu6]"
+  homepage: "https://hub.kelee.one"
+  icon: "https://hub.kelee.one/icons/app/AliYunDrive.png"
+mitm:
+  hostnames:
+    - "api.alipan.com"
+    - "member.alipan.com"
+    - "bizapi.alipan.com"
+rules:
+  - "IP-CIDR,203.107.1.1/24,reject,no-resolve"
+http-rewrites:
+  - match: "(?i)^https:\\/\\/member\\.alipan\\.com\\/v2\\/activity\\/sign_in_luckyBottle"
+    action: reject
+    response: dict
+  - match: "(?i)^https:\\/\\/api\\.alipan\\.com\\/adrive\\/v1\\/file\\/getTopFolders"
+    action: reject
+    response: dict
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/axtyet/Luminous/main/upstream/Kelee/Resource/hub.kelee.one/js/AliYunDrive/AliYunDrive_remove_ads.js"
+scripts:
+  - id: s1
+    name: "loon-script"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/(biz)?api\\.alipan\\.com\\/apps\\/v\\d\\/users?\\/home\\/(news|widgets)"
+    requires-body: true
+    timeout: 10
+  - id: s2
+    name: "loon-script"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/member\\.alipan\\.com\\/v1\\/users\\/onboard_list"
+    requires-body: true
+    timeout: 10
