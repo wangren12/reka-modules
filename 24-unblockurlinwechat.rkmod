@@ -1,0 +1,21 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.24-unblockurlinwechat"
+  name: "微信功能增强@zZPiglet 微信110解锁被屏蔽的URL"
+mitm:
+  hostnames:
+    - "weixin110.qq.com"
+    - "security.wechat.com"
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weixin110.js"
+scripts:
+  - id: s1
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https\\:\\/\\/(weixin110\\.qq|security.wechat)\\.com\\/cgi-bin\\/mmspamsupport-bin\\/newredirectconfirmcgi\\?"
+    requires-body: true
+    timeout: 10
