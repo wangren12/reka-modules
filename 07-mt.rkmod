@@ -1,0 +1,135 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.07-mt"
+  name: "美团App 12.67.403"
+  author: "TG@ZenMoFiShi"
+mitm:
+  hostnames:
+    - "apimobile.meituan.com"
+    - "feedguess.meituan.com"
+    - "mop.meituan.com"
+    - "mt-personalcenter.meituan.com"
+    - "assistify.meituan.com"
+    - "httpdns.meituan.com"
+    - "httpdnsmultiapi.meituan.com"
+rules:
+  - "DOMAIN,shark-mt.meituan.com,reject"
+  - "DOMAIN,shark-default.meituan.com,reject"
+  - "DOMAIN,shark-dp.meituan.com,reject"
+  - "DOMAIN,shark-ps.meituan.com,reject"
+  - "DOMAIN,shark-wm.sankuai.com,reject"
+  - "DOMAIN,shark.dianping.com,reject"
+  - "DOMAIN-WILDCARD,mquic-*.meituan.com,reject"
+  - "DOMAIN,httpdnsmultiapi.meituan.com,reject"
+  - "DOMAIN,httpdnsmultiapivip.meituan.com,reject"
+  - "DOMAIN,httpdns.meituan.com,reject"
+  - "DOMAIN,httpdnsvip.meituan.com,reject"
+  - "DOMAIN,dnspod.meituan.httpdns.qcloud.com,reject"
+  - "DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,reject"
+  - "IP-CIDR,202.90.108.13/32,reject"
+  - "IP-CIDR,202.90.110.46/32,reject"
+  - "IP-CIDR,202.90.108.69/32,reject"
+  - "IP-CIDR,202.90.110.45/32,reject"
+  - "IP-CIDR,202.90.108.68/32,reject"
+  - "IP-CIDR,202.90.110.48/32,reject"
+  - "IP-CIDR,202.90.108.67/32,reject"
+  - "IP-CIDR,202.90.110.36/32,reject"
+  - "IP-CIDR,202.90.108.54/32,reject"
+  - "IP-CIDR,202.90.108.55/32,reject"
+  - "IP-CIDR,203.76.217.51/32,reject"
+  - "IP-CIDR,203.76.217.53/32,reject"
+  - "IP-CIDR,203.76.217.241/32,reject"
+  - "IP-CIDR,203.76.217.243/32,reject"
+  - "IP-CIDR,103.202.146.30/32,reject"
+  - "IP-CIDR,103.202.146.49/32,reject"
+  - "IP-CIDR,101.50.8.64/32,reject"
+  - "IP-CIDR,103.63.160.64/32,reject"
+  - "IP-CIDR,103.63.160.69/32,reject"
+  - "IP-CIDR,103.37.155.77/32,reject"
+  - "IP-CIDR,103.37.155.60/32,reject"
+  - "IP-CIDR,111.230.0.200/32,reject"
+  - "IP-CIDR,139.9.47.231/32,reject"
+  - "IP-CIDR,121.37.4.167/32,reject"
+  - "IP-CIDR,119.29.126.219/32,reject"
+  - "IP-CIDR,106.55.217.56/32,reject"
+  - "IP-CIDR,103.37.152.224/32,reject"
+  - "IP-CIDR,119.29.48.215/32,reject"
+  - "IP-CIDR,42.193.128.160/32,reject"
+  - "IP-CIDR6,2405:1480:3000:303b::303b/128,reject"
+  - "IP-CIDR6,2405:1480:1000:3::1e/128,reject"
+  - "IP-CIDR6,2405:1480:1000:4::15/128,reject"
+  - "IP-CIDR6,2402:4e00:40:40::2:373/128,reject"
+http-rewrites:
+  - match: "^https?:\\/\\/(httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\\.meituan\\.com\\/"
+    action: reject
+  - match: "^http:\\/\\/103\\.37\\.155\\.60\\/fetch"
+    action: reject
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.js"
+scripts:
+  - id: s1
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/apimobile\\.meituan\\.com\\/aggroup\\/indexTab"
+    requires-body: true
+    timeout: 10
+  - id: s2
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/feedguess\\.meituan\\.com\\/lycoris\\/scene\\/(gwc_feed1_2265|personalcenter_2154)(\\?|$)"
+    requires-body: true
+    timeout: 10
+  - id: s3
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/mt-personalcenter\\.meituan\\.com\\/usercenter\\/display"
+    requires-body: true
+    timeout: 10
+  - id: s4
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/apimobile\\.meituan\\.com\\/group\\/v1\\/deal\\/searchpage\\/defaultword"
+    requires-body: true
+    timeout: 10
+  - id: s5
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/apimobile\\.meituan\\.com\\/group\\/v1\\/deal\\/searchpage\\/hotword\\/city\\/divide\\/hotrecommend\\/"
+    requires-body: true
+    timeout: 10
+  - id: s6
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/assistify\\.meituan\\.com\\/assistant\\/getAppClientHornConfig"
+    requires-body: true
+    timeout: 10
+  - id: s7
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/mop\\.meituan\\.com\\/mop\\/entry\\/shoppingCartEntry"
+    requires-body: true
+    timeout: 10
+  - id: s8
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/mop\\.meituan\\.com\\/api\\/entryModule\\/startupPicture"
+    requires-body: true
+    timeout: 10
