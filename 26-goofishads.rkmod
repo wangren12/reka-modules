@@ -1,0 +1,64 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.26-goofishads"
+  name: "闲鱼去广告@ddgksf2013 应用净化"
+mitm:
+  hostnames:
+    - "acs.m.goofish.com"
+    - "g-acs.m.goofish.com"
+rules:
+  - "DOMAIN-SUFFIX,iyes.youku.com,reject"
+http-rewrites:
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.*splash\\.ads"
+    action: reject
+    response: 200
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.idle.ad.expose"
+    action: reject
+    response: 200
+body-rewrites:
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.taobao.idle.user.strategy.list"
+    phase: response
+    jq: ".data.strategies = [{}]"
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.taobao.idlehome.home.circle.list"
+    phase: response
+    jq: ".data.circleList |= map(select(.bizCode != \"saveMoney\"))"
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.taobao.idlehome.home.nextfresh"
+    phase: response
+    jq: ".data.homeTopList |= [ .[0] ] | .data.sections |= map(select(.data.bizType == \"item\"))"
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.taobao.idlemtopsearch.search.shade"
+    phase: response
+    jq: ".data.singleShadeWords =[{}]"
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.taobao.idlemtopsearch.item.search.activate"
+    phase: response
+    jq: ".data.cardList = [{}]"
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.taobao.idlemtopsearch.search.discover"
+    phase: response
+    jq: "del(.data.resultList)"
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.idle.user.page.my.adapter"
+    phase: response
+    jq: ".data.ability=[] | .data.container.sections |= map(select(.sectionBizCode | test(\"head|user|trade\")))"
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.taobao.idle.item.buy.feeds"
+    phase: response
+    jq: "del(.data.sections)"
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.taobao.idle.local.home"
+    phase: response
+    jq: ".data.sections |= map(select(.data.bizType == \"item\"))"
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.taobao.idlemtopsearch.search"
+    phase: response
+    jq: ".data.resultList |= map(select(.data.item.main.clickParam.args.biz_type == \"item\"))"
+  - match: "^https?:\\/\\/(g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop.taobao.idle.item.recommend"
+    phase: response
+    jq: ".data.cardList |= map(select(.cardData.bizType != \"mamaAD\"))"
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js"
+scripts:
+  - id: s1
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^http:\\/\\/[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+){1,4}(:\\d+)?\\/amdc\\/mobileDispatch"
+    requires-body: true
+    timeout: 10
