@@ -1,0 +1,22 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.32-bahamutanimeads"
+  name: "动画疯"
+  desc: "屏蔽播放广告 (黑屏25秒自动播放)"
+mitm:
+  hostnames:
+    - "api.gamer.com.tw"
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/NobyDa/Script/master/Bahamut/BahamutAnimeAds.js"
+scripts:
+  - id: s1
+    name: "动画疯(屏蔽广告)"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https:\\/\\/api\\.gamer\\.com\\.tw(\\/mobile_app|)\\/anime\\/v\\d/(token|m3u8|video_src).php\\?"
+    requires-body: true
+    max-size: -1
+    timeout: 40
