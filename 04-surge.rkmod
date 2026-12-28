@@ -1,0 +1,23 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.04-surge"
+  name: "GitHub Raw Auto CDN"
+  desc: "将 GitHub Raw 请求自动重定向到 CDN"
+  author: "𝐎𝐍𝐙𝟑𝐕"
+  homepage: "https://t.me/onz3v_channel"
+mitm:
+  hostnames:
+    - "raw.githubusercontent.com"
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/GitRawAutoCDN/index.js"
+scripts:
+  - id: s1
+    name: "GitHub源文件自动CDN"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?://raw\\.githubusercontent\\.com/.+"
+    requires-body: false
+    timeout: 5
