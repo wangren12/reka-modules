@@ -1,0 +1,20 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.41-12306"
+  name: "12306去广告@ddgksf2013 应用净化"
+mitm:
+  hostnames:
+    - "ad.12306.cn"
+script-sources:
+  src1:
+    url: "https://github.com/ddgksf2013/Scripts/raw/master/12306.js"
+scripts:
+  - id: s1
+    name: "script-analyze-echo-response"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https?:\\/\\/ad\\.12306\\.cn\\/ad\\/ser\\/getAdList"
+    requires-body: false
+    timeout: 10
