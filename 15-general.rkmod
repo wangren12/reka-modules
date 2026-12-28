@@ -1,0 +1,12 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.15-general"
+  name: "Google重定向功能增强@DivineEngine 将.cn重定向至.com"
+mitm:
+  hostnames:
+    - "www.google.cn"
+http-rewrites:
+  - match: "^https?:\\/\\/(www.)?(g|google)\\.cn"
+    action: 302
+    target: "https://www.google.com"
