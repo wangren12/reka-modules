@@ -1,0 +1,12 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.11-xiaohongshublockvideo"
+  name: "小红书功能增强@ddgksf2013 屏蔽首页信息流Video"
+mitm:
+  hostnames:
+    - "*.xiaohongshu.com"
+body-rewrites:
+  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api/sns/v\\d/(homefeed|localfeed)"
+    phase: response
+    jq: ".data |= map(select(.type == \"normal\"))"
