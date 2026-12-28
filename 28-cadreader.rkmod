@@ -1,0 +1,21 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.28-cadreader"
+  name: "CAD快速看图"
+  desc: "CAD快速看图"
+mitm:
+  hostnames:
+    - "cad.everdrawing.com"
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/cad.js"
+scripts:
+  - id: s1
+    name: "CADReader"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https://cad\\.everdrawing\\.com/(mobile/verifyVip|.*authorize/(verify-vip|query))"
+    requires-body: true
+    max-size: 4096
