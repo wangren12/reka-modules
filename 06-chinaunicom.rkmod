@@ -1,0 +1,100 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.06-chinaunicom"
+  name: "中国联通小组件"
+  desc: "打开中国联通 App 余量页或微信「余量查询」页查询一次即可自动读取｜更新时间：2026-11-22 10:30（北京时间）"
+  author: "iBL3ND"
+  homepage: "https://github.com/moyuzaime/egern/tree/main/ChinaUnicom"
+  icon: "https://iili.io/nEuB6Jt.png"
+arguments:
+  cucapture:
+    type: select
+    default: "true"
+    description: "监听联通 App 请求（m.client.10010.com）；关闭后 App 侧不写入任何数据"
+    options:
+      - "true"
+      - "false"
+  cuminicapture:
+    type: select
+    default: "true"
+    description: "监听微信「中国联通」小程序的首页接口与「余量查询」页（mina / mxx），解析通用流量、其他流量、语音及账户余额/本月消费/结转/欠费，并保存小程序请求凭据。没有 App 凭据时，组件会原样重放这些请求自行取数。关闭后既不解析也不重放"
+    options:
+      - "true"
+      - "false"
+  cuuistyle:
+    type: select
+    default: "classic"
+    description: "classic = 当前样式；dash = 仪表盘版（四宫格卡片）；ios = iOS 风格（圆环 + 列表）"
+    options:
+      - "classic"
+      - "dash"
+      - "ios"
+  cugeneralflow:
+    type: select
+    default: "true"
+    description: "流量统计包含通用流量（关闭则只统计定向流量）"
+    options:
+      - "true"
+      - "false"
+  cudirectionalflow:
+    type: select
+    default: "true"
+    description: "流量统计包含定向流量，并单独显示一行定向余量（关闭则只统计通用流量）"
+    options:
+      - "true"
+      - "false"
+  cudebug:
+    type: select
+    default: "false"
+    description: "打开后会在脚本日志里打印接口响应结构与关键字段（不含手机号/票据），用于排查字段变化；平时保持关闭"
+    options:
+      - "true"
+      - "false"
+  cucapturenotice:
+    type: select
+    default: "true"
+    description: "捕获到 App 登录信息或小程序套餐数据时发送通知"
+    options:
+      - "true"
+      - "false"
+  cuplannotice:
+    type: select
+    default: "true"
+    description: "联通接口成功返回后通知当前话费、流量和语音余量"
+    options:
+      - "true"
+      - "false"
+mitm:
+  hostnames:
+    - "m.client.10010.com"
+    - "mina.10010.com"
+    - "mxx.client.10010.com"
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/moyuzaime/egern/main/ChinaUnicom/ChinaUnicom_Widget.js"
+scripts:
+  - id: s1
+    name: "中国联通 App 请求侦察"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https://m\\.client\\.10010\\.com/"
+    requires-body: false
+    timeout: 10
+  - id: s2
+    name: "中国联通小程序请求捕获"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https://(mina\\.10010\\.com/wxapplet/weixinNew/|mxx\\.client\\.10010\\.com/(?:servicequerybusiness|servicebusiness)/)"
+    requires-body: true
+    timeout: 10
+  - id: s3
+    name: "中国联通小程序响应解析"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^https://(mina\\.10010\\.com/wxapplet/weixinNew/|mxx\\.client\\.10010\\.com/(?:servicequerybusiness|servicebusiness)/)"
+    requires-body: true
+    timeout: 10
