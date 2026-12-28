@@ -1,0 +1,403 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.18-trakt-simplified-chinese"
+  name: "Trakt 增强"
+  desc: "Trakt App 各页面从英文改为简体中文或港台繁体，包括海报；历史页面剧集类别的已观看记录按电视剧合并；Trakt 的影片详情页添加 Forward、Infuse、Rex 跳转按钮；部分兼容其它使用了 Trakt API 的应用。"
+  author: "DemoJameson"
+  homepage: "https://github.com/DemoJameson/Proxy.Modules"
+  icon: "https://raw.githubusercontent.com/DemoJameson/Proxy.Modules/main/trakt_simplified_chinese/images/trakt.webp"
+arguments:
+  fakevipenabled:
+    type: bool
+    default: true
+    label: "伪装成 VIP"
+    description: "启用后伪装为 Trakt VIP 会员，移除 App 中的广告"
+  chineselocale:
+    type: select
+    default: "简体中文"
+    label: "目标语言"
+    description: "选择目标语言：简体中文、繁體中文（台灣）或繁體中文（香港）"
+    options:
+      - "简体中文"
+      - "繁體中文（台灣）"
+      - "繁體中文（香港）"
+  posterimagemode:
+    type: select
+    default: "原片语言"
+    label: "海报语言"
+    description: "原片语言使用 TMDb 影片原始语言图片；中文按所选语言优先匹配海报；原图保留 Trakt 原图"
+    options:
+      - "原片语言"
+      - "简体中文"
+      - "繁體中文（台灣）"
+      - "繁體中文（香港）"
+      - "原图"
+  translationengine:
+    type: select
+    default: "谷歌翻译"
+    label: "翻译部分文本"
+    description: "选择翻译引擎：谷歌翻译（快，需翻墙）、DeepLX（慢，可直连）、关闭"
+    options:
+      - "谷歌翻译"
+      - "DeepLX"
+      - "关闭"
+  charactertranslationenabled:
+    type: bool
+    default: true
+    label: "用豆瓣翻译角色名"
+    description: "启用后会用豆瓣翻译角色名"
+  historyepisodesmergedbyshow:
+    type: bool
+    default: true
+    label: "历史剧集按电视剧合并"
+    description: "启用后会将历史页面电视剧类别的观看记录按电视剧合并"
+  forwardbuttonorder:
+    type: select
+    default: "1"
+    label: "Forward 跳转按钮"
+    description: "序号代表在 Trakt 中的排序位置，0 不显示，默认 1"
+    options:
+      - "1"
+      - "2"
+      - "3"
+      - "0"
+  infusebuttonorder:
+    type: select
+    default: "1"
+    label: "Infuse 跳转按钮"
+    description: "序号代表在 Trakt 中的排序位置，0 不显示，默认 2"
+    options:
+      - "1"
+      - "2"
+      - "3"
+      - "0"
+  rexbuttonorder:
+    type: select
+    default: "1"
+    label: "Rex 跳转按钮"
+    description: "序号代表在 Trakt 中的排序位置，0 不显示，默认 3"
+    options:
+      - "1"
+      - "2"
+      - "3"
+      - "0"
+  backendbaseurl:
+    type: string
+    default: "https://proxy-modules.demojameson.de5.net"
+    label: "翻译缓存接口"
+    description: "用于批量获取 Trakt 的中文翻译，一般留空即可"
+  tamperappauthorizationenabled:
+    type: bool
+    default: false
+    label: "篡改应用授权"
+    description: "启用后将第三方 App 的 Trakt 授权篡改成 Trakt 官方 App，规避应用连接数的限制，请仅在需要时开启"
+  debugmode:
+    type: select
+    default: "关闭"
+    label: "调试模式"
+    description: "禁用本地缓存：不读写持久化存储；禁用远端缓存：不请求后端缓存接口；禁用所有缓存：两者皆禁用"
+    options:
+      - "关闭"
+      - "禁用本地缓存"
+      - "禁用远端缓存"
+      - "禁用所有缓存"
+mitm:
+  hostnames:
+    - "apiz.trakt.tv"
+    - "api.trakt.tv"
+    - "auth.trakt.tv"
+    - "trakt.tv"
+    - "api.themoviedb.org"
+    - "image.tmdb.org"
+    - "proxy-modules.demojameson.de5.net"
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/DemoJameson/Proxy.Modules/main/trakt_simplified_chinese/trakt_simplified_chinese.js"
+scripts:
+  - id: s1
+    name: "loon-script"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/(?:apiz?\\.trakt\\.tv|auth\\.trakt\\.tv|trakt\\.tv)\\/oauth\\/(?:device\\/code|device\\/token|token)(?:\\?.*)?$"
+    argument-type: "object"
+    requires-body: true
+    timeout: 10
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s2
+    name: "loon-script"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/(?:auth\\.)?trakt\\.tv\\/oauth\\/authorize(?:\\?.*)?$"
+    argument-type: "object"
+    requires-body: false
+    timeout: 10
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s3
+    name: "loon-script"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/(?:auth\\.)?trakt\\.tv\\/api\\/auth\\/oauth2\\/authorize(?:\\?.*)?$"
+    argument-type: "object"
+    requires-body: true
+    timeout: 10
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s4
+    name: "loon-script"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/(?:auth\\.trakt\\.tv|trakt\\.tv)\\/oauth\\/(?:device\\/code|device\\/token|token)(?:\\?.*)?$"
+    argument-type: "object"
+    requires-body: true
+    timeout: 10
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s5
+    name: "loon-script"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/proxy-modules\\.demojameson\\.de5\\.net\\/api\\/redirect\\?.*$"
+    argument-type: "object"
+    requires-body: false
+    timeout: 10
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s6
+    name: "loon-script"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/image\\.tmdb\\.org\\/t\\/p\\/w342\\/[a-z0-9_-]+_logo\\.webp(?:\\?.*)?$"
+    argument-type: "object"
+    requires-body: false
+    timeout: 10
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s7
+    name: "loon-script"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/apiz?\\.trakt\\.tv\\/sync\\/history\\/episodes\\/?(\\?.*)?$"
+    argument-type: "object"
+    requires-body: false
+    timeout: 10
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s8
+    name: "loon-script"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/apiz?\\.trakt\\.tv\\/users\\/[^\\/]+?\\/history\\/episodes\\/?(\\?.*)?$"
+    argument-type: "object"
+    requires-body: false
+    timeout: 10
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s9
+    name: "loon-script"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/apiz?\\.trakt\\.tv\\/shows\\/[^\\/]+\\/seasons\\/\\d+(?:\\/.*|\\?.*)?$"
+    argument-type: "object"
+    requires-body: false
+    timeout: 10
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s10
+    name: "loon-script"
+    on: "http-request"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/apiz?\\.trakt\\.tv\\/(?!oauth\\/).*$"
+    argument-type: "object"
+    requires-body: false
+    timeout: 10
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s11
+    name: "loon-script"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/apiz?\\.trakt\\.tv\\/.*$"
+    argument-type: "object"
+    requires-body: true
+    timeout: 60
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s12
+    name: "loon-script"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/api\\.themoviedb\\.org\\/3\\/watch\\/providers\\/(?:movie|tv)(\\?.*)?$"
+    argument-type: "object"
+    requires-body: true
+    timeout: 60
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
+  - id: s13
+    name: "loon-script"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "(?i)^https:\\/\\/api\\.themoviedb\\.org\\/3\\/(?:tv|movie)\\/\\d+\\?.*watch(?:%2F|\\/)providers.*$"
+    argument-type: "object"
+    requires-body: true
+    timeout: 60
+    argument:
+      "fakeVipEnabled": "${fakeVipEnabled}"
+      "chineseLocale": "${chineseLocale}"
+      "posterImageMode": "${posterImageMode}"
+      "translationEngine": "${translationEngine}"
+      "characterTranslationEnabled": "${characterTranslationEnabled}"
+      "historyEpisodesMergedByShow": "${historyEpisodesMergedByShow}"
+      "forwardButtonOrder": "${forwardButtonOrder}"
+      "infuseButtonOrder": "${infuseButtonOrder}"
+      "rexButtonOrder": "${rexButtonOrder}"
+      "backendBaseUrl": "${backendBaseUrl}"
+      "tamperAppAuthorizationEnabled": "${tamperAppAuthorizationEnabled}"
+      "debugMode": "${debugMode}"
