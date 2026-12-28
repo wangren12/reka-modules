@@ -1,0 +1,124 @@
+schema-version: 1
+kind: module
+meta:
+  id: "wangren12.reka-modules.13-amapads"
+  name: "高德地图去广告@ddgksf2013 应用净化"
+mitm:
+  hostnames:
+    - "m5.amap.com"
+    - "m5-zb.amap.com"
+    - "center.amap.com"
+    - "amap-aos-info-nogw.amap.com"
+    - "ai.amap.com"
+rules:
+  - "DOMAIN-SUFFIX,optimus-ads.amap.com,direct"
+http-rewrites:
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/aos\\/alimama\\/splash_screen"
+    action: reject
+    response: 200
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/v\\d\\/ai_rec\\/"
+    action: reject
+    response: dict
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/card-service-route-plan\\?"
+    action: reject
+    response: dict
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/boss\\/order_web\\/\\w{8}_information"
+    action: reject
+    response: 200
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/asa\\/ads_attribution"
+    action: reject
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/shield\\/scene\\/recommend"
+    action: reject
+    response: dict
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/uploadimg\\/\\w+\\.gif"
+    action: reject
+    response: gif
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/valueadded\\/weather"
+    action: reject
+    response: dict
+script-sources:
+  src1:
+    url: "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js"
+  src2:
+    url: "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js"
+scripts:
+  - id: s1
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src1"
+    pattern: "^http:\\/\\/amdc\\.m\\.taobao\\.com"
+    requires-body: true
+    timeout: 10
+  - id: s2
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src2"
+    pattern: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/message\\/notice\\/list"
+    requires-body: true
+    timeout: 10
+  - id: s3
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src2"
+    pattern: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/shield\\/frogserver\\/aocs\\/updatable"
+    requires-body: true
+    timeout: 10
+  - id: s4
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src2"
+    pattern: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/shield\\/search\\/nearbyrec_smart"
+    requires-body: true
+    timeout: 10
+  - id: s5
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src2"
+    pattern: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/promotion-web\\/resource"
+    requires-body: true
+    timeout: 10
+  - id: s6
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src2"
+    pattern: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/main-page"
+    requires-body: true
+    timeout: 10
+  - id: s7
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src2"
+    pattern: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/valueadded\\/alimama\\/splash_screen"
+    requires-body: true
+    timeout: 10
+  - id: s8
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src2"
+    pattern: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/msgbox\\/pull"
+    requires-body: true
+    timeout: 10
+  - id: s9
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src2"
+    pattern: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/shield\\/dsp\\/profile\\/index\\/nodefaas"
+    requires-body: true
+    timeout: 10
+  - id: s10
+    name: "script-response-body"
+    on: "http-response"
+    api: "legacy"
+    source: "src2"
+    pattern: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/shield\\/search\\/new_hotword"
+    requires-body: true
+    timeout: 10
