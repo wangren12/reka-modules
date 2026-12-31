@@ -134,20 +134,8 @@ scripts:
     pattern: (?i)^https:\/\/(?:apiz?\.trakt\.tv|auth\.trakt\.tv|trakt\.tv)\/oauth\/(?:device\/code|device\/token|token)(?:\?.*)?$
     requires-body: true
     timeout: 10
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    max-body-size: -1
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s2
     name: 'trakt_simplified_chinese #2'
     on: http-request
@@ -156,20 +144,8 @@ scripts:
     pattern: (?i)^https:\/\/(?:auth\.)?trakt\.tv\/oauth\/authorize(?:\?.*)?$
     requires-body: false
     timeout: 10
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    max-body-size: -1
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s3
     name: 'trakt_simplified_chinese #3'
     on: http-response
@@ -178,20 +154,8 @@ scripts:
     pattern: (?i)^https:\/\/(?:auth\.)?trakt\.tv\/api\/auth\/oauth2\/authorize(?:\?.*)?$
     requires-body: true
     timeout: 10
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    max-body-size: -1
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s4
     name: 'trakt_simplified_chinese #4'
     on: http-response
@@ -200,20 +164,7 @@ scripts:
     pattern: (?i)^https:\/\/(?:auth\.trakt\.tv|trakt\.tv)\/oauth\/(?:device\/code|device\/token|token)(?:\?.*)?$
     requires-body: true
     timeout: 10
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s5
     name: 'trakt_simplified_chinese #5'
     on: http-request
@@ -222,20 +173,7 @@ scripts:
     pattern: (?i)^https:\/\/proxy-modules\.demojameson\.de5\.net\/api\/redirect\?.*$
     requires-body: false
     timeout: 10
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s6
     name: 'trakt_simplified_chinese #6'
     on: http-request
@@ -244,20 +182,7 @@ scripts:
     pattern: (?i)^https:\/\/image\.tmdb\.org\/t\/p\/w342\/[a-z0-9_-]+_logo\.webp(?:\?.*)?$
     requires-body: false
     timeout: 10
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s7
     name: 'trakt_simplified_chinese #7'
     on: http-request
@@ -266,20 +191,7 @@ scripts:
     pattern: (?i)^https:\/\/apiz?\.trakt\.tv\/sync\/history\/episodes\/?(\?.*)?$
     requires-body: false
     timeout: 10
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s8
     name: 'trakt_simplified_chinese #8'
     on: http-request
@@ -288,20 +200,7 @@ scripts:
     pattern: (?i)^https:\/\/apiz?\.trakt\.tv\/users\/[^\/]+?\/history\/episodes\/?(\?.*)?$
     requires-body: false
     timeout: 10
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s9
     name: 'trakt_simplified_chinese #9'
     on: http-request
@@ -310,20 +209,7 @@ scripts:
     pattern: (?i)^https:\/\/apiz?\.trakt\.tv\/shows\/[^\/]+\/seasons\/\d+(?:\/.*|\?.*)?$
     requires-body: false
     timeout: 10
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s10
     name: 'trakt_simplified_chinese #10'
     on: http-request
@@ -332,20 +218,7 @@ scripts:
     pattern: (?i)^https:\/\/apiz?\.trakt\.tv\/(?!oauth\/).*$
     requires-body: false
     timeout: 10
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s11
     name: 'trakt_simplified_chinese #11'
     on: http-response
@@ -354,20 +227,7 @@ scripts:
     pattern: (?i)^https:\/\/apiz?\.trakt\.tv\/.*$
     requires-body: true
     timeout: 60
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s12
     name: 'trakt_simplified_chinese #12'
     on: http-response
@@ -376,20 +236,7 @@ scripts:
     pattern: (?i)^https:\/\/api\.themoviedb\.org\/3\/watch\/providers\/(?:movie|tv)(\?.*)?$
     requires-body: true
     timeout: 60
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"
   - id: s13
     name: 'trakt_simplified_chinese #13'
     on: http-response
@@ -398,17 +245,4 @@ scripts:
     pattern: (?i)^https:\/\/api\.themoviedb\.org\/3\/(?:tv|movie)\/\d+\?.*watch(?:%2F|\/)providers.*$
     requires-body: true
     timeout: 60
-    argument-type: object
-    argument:
-      fakeVipEnabled: ${fakeVipEnabled}
-      chineseLocale: ${chineseLocale}
-      posterImageMode: ${posterImageMode}
-      translationEngine: ${translationEngine}
-      characterTranslationEnabled: ${characterTranslationEnabled}
-      historyEpisodesMergedByShow: ${historyEpisodesMergedByShow}
-      forwardButtonOrder: ${forwardButtonOrder}
-      infuseButtonOrder: ${infuseButtonOrder}
-      rexButtonOrder: ${rexButtonOrder}
-      backendBaseUrl: ${backendBaseUrl}
-      tamperAppAuthorizationEnabled: ${tamperAppAuthorizationEnabled}
-      debugMode: ${debugMode}
+    argument: "{{arg.fakevipenabled}},{{arg.chineselocale}},{{arg.posterimagemode}},{{arg.translationengine}},{{arg.charactertranslationenabled}},{{arg.historyepisodesmergedbyshow}},{{arg.forwardbuttonorder}},{{arg.infusebuttonorder}},{{arg.rexbuttonorder}},{{arg.backendbaseurl}},{{arg.tamperappauthorizationenabled}},{{arg.debugmode}}"

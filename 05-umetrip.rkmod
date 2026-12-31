@@ -50,4 +50,4 @@ scripts:
     pattern: (?i)^https?:\/\/(bkclient|umerp|home|umehome|sns|appmsg)\.umetrip\.com(\.cn)?\/gateway\/api\/umetrip\/native(?:\?.*)?$
     requires-body: true
     binary-body-mode: true
-    timeout: 10
+    timeout: 30

@@ -1,36 +1,35 @@
-# Reka Modules（48 个 .rkmod）
+# Reka Modules（47 个 .rkmod + 1 个 Egern 原模块）
 
-按 [getreka.com](https://getreka.com) 官方文档 **2026-12-31 版**（`schema-version: 1` 的 `.rkmod` 规范）重写的一批 Reka 模块：应用去广告、网页净化、功能增强、重定向与工具类，共 48 个。
+按 [getreka.com](https://getreka.com) 官方文档 **2026-12-31 版**（`schema-version: 1` 的 `.rkmod` 规范）**严格重写**的一批 Reka 模块：应用去广告、网页净化、功能增强、重定向与工具类。共 47 个 `.rkmod`，外加 1 个无法用 rkmod 表达的 Egern 原模块（`egern/06-chinaunicom.yaml`，见下方说明）。
 
 ## 安装
 
 - 单个安装：`reka://install-module?url=<上面表格里模块的 raw 地址，URL 编码后>`，在 iPhone / iPad / Mac 的 Reka 里打开即可；也可以把 .rkmod 下载到本地后用 Reka 打开。
 - 绝大多数模块要改写 HTTPS 流量（`mitm.hostnames`），安装时按 Reka 的提示同意主机名授权；如果只想要其中一部分，可以在模块里关掉对应规则 / 脚本。
-- 模块内容来自社区（ddgksf2013、NobyDa、limbopro、ZenmoFeiShi、kokoryh、Script-Hub 等，见“来源”列），这里只按最新 .rkmod 规范重新封装，未改动规则与脚本逻辑。
+- 模块内容来自社区（ddgksf2013、NobyDa、limbopro、ZenmoFeiShi、kokoryh、Script-Hub 等，见“来源”列），这里只按最新 .rkmod 规范重新封装。
 
-## 本次重写（v2）改了什么
+## 严格版（strict）说明
 
-| 项目 | 旧版写法 | 现在（2026-12-31 规范） |
+逐字段对照 2026-12-31 版官方文档改写；凡文档没有对应能力、或只能近似表达的，都单独列出：
+
+| 模块 | 情况 | 处理 |
 | --- | --- | --- |
-| 简介字段 | `meta.desc` | `meta.description`（新规范没有 `desc`，未知字段会带行号报错） |
-| meta 补全 | 只有 `id` / `name` / `desc` / 少量 `author`、`homepage` | 全部补齐 `version: "2.0.0"`、`category`、`tags`、`platforms: [ios, macos]`、`description` |
-| 模块图标 | 原作者的 PNG/URL 图标（Reka 不渲染） | 统一改成 SF Symbol 名（如 `car`、`play.tv`、`hand.raised`） |
-| MITM 段 | 只有 `hostnames` | 增加 `enabled: true` 与模块级 `auto-quic-block: true`（新版文档字段，避免 App 走 QUIC 绕过 MITM） |
-| 脚本字段 | 兼容写法 `cronexp`、`max-size` | 规范名 `cron`、`max-body-size` |
-| 脚本名称 | `script-response-body` 等转换占位名 | 按脚本源文件名生成可读名（如 `bilibili.json.js`、`Adblock4limbo.js #12`），原中文名保持不变 |
-| http-rewrites | `action: 302`、`response: 200` 写成裸数字 | 统一写成字符串 `'302'` / `'200'`，避免 YAML 解析成整数后枚举校验失败 |
-| 校验 | 无 | 仓库内 `validate.py`：字段白名单、必填项、正则可编译、脚本 id 唯一、`source` 引用、hostnames、规则行格式 |
+| 06-chinaunicom | Egern 小组件（`widgets:` / `script_name` / `env` / `{{{...}}}`），Reka 模块文档没有小组件机制 | 原样保留 Egern 模块：`egern/06-chinaunicom.yaml`（不作为 .rkmod 发布） |
+| 27-skip-proxy-lists | 源是 Surge `[General] skip-proxy` / `always-real-ip`，Reka 无对应字段 | 近似为 `dns.fake-ip-filter` 4 条 + 10 条 `DOMAIN,...,direct` 规则（原 REJECT 规则保留） |
+| 19-telegram | 源脚本是 Egern 风格 JS（`ctx.env` / `ctx.respond`） | 改写为 `reka/1`（`ctx.args.client` / `reka.respond`）并内联进 `script-sources` |
+| 02 / 16 / 20 / 25 / 28 / 33 | 原始上游链接 404，使用镜像仓库版本 | 16/28 来自 QuanxBackup 镜像；20/25 来自 fmz200 XWebAds；33 来自 Kelee AliYunDrive_remove_ads；02 用之前抓取的旧文件 |
+| 20 / 25 | 两个 XWebAds 内容完全相同（只有 id 不同） | 两个都保留（旧链接仍可用） |
 
-规则、重写条目、脚本源与执行顺序均与旧版逐条比对一致（脚本仍是原作者的 remote script，经 `script-sources` 引用）。
+其余按文档逐条修正的细节：`{{arg.xxx}}` 参数插值、`$arg.cron_time` 等表达式、`enabled: "!$arg.xxx"`、`reject` / `reject-drop` 语义、Loon `REJECT-NO-DROP` → `reject`、`response.body.mock` → `map-local`、`reject_dict(200)` → `http-rewrites` 的 `action: reject` + `response: dict`、脚本 `requires-body` / `timeout` / `max-body-size` 按文档默认值校正，并删除源里以 `;` 开头的注释规则。
 
 ### 校验
 
 ```sh
-python3 validate.py            # 校验仓库里的全部 .rkmod（默认扫脚本所在目录）
+python3 validate.py strict   # 校验 strict/ 下的全部 .rkmod
 ```
 
 ```text
-48 个模块，48 个通过，0 个有问题
+47 个模块，47 个通过，0 个有问题
 ```
 
 ## 模块一览
@@ -38,17 +37,17 @@ python3 validate.py            # 校验仓库里的全部 .rkmod（默认扫脚�
 | # | 模块 | 分类 | 简介 | 规则 / 重写 / 脚本 | 来源 |
 | --- | --- | --- | --- | --- | --- |
 | 01 | [滴滴出行](https://raw.githubusercontent.com/wangren12/reka-modules/main/01-didichuxing.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F01-didichuxing.rkmod) | adblock | 滴滴出行去广告：拦截广告域名与 IP，并改写相关接口响应。 | 16 / 24 / 0 | [源](https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/Didichuxing.snippet) |
-| 02 | [拼多多打卡 · 可配置版](https://raw.githubusercontent.com/wangren12/reka-modules/main/02-pdddk.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F02-pdddk.rkmod) | enhancement | 百亿补贴会员打卡和消费券进度。每 6 小时检查适配脚本更新。可独立查询、提醒兑换，在 App 内完成浏览后提示点亮结果。 | 0 / 0 / 7 | [源](https://raw.githubusercontent.com/Patato-H/rules/refs/heads/main/Surge/pdddk.sgmodule) |
-| 03 | [哔哩哔哩增强](https://raw.githubusercontent.com/wangren12/reka-modules/main/03-bilibili.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F03-bilibili.rkmod) | enhancement | 拜托，没有广告的哔哩哔哩真的超酷的 | 9 / 12 / 7 | [源](https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/loon/plugin/bilibili.lpx) |
+| 02 | [拼多多打卡 · 可配置版](https://raw.githubusercontent.com/wangren12/reka-modules/main/02-pdddk.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F02-pdddk.rkmod) | enhancement | 百亿补贴会员打卡和消费券进度。每 6 小时检查适配脚本更新。可独立查询、提醒兑换，在 App 内完成浏览后提示点亮结果。 | 0 / 0 / 8 | [源](https://raw.githubusercontent.com/Patato-H/rules/refs/heads/main/Surge/pdddk.sgmodule) |
+| 03 | [哔哩哔哩增强](https://raw.githubusercontent.com/wangren12/reka-modules/main/03-bilibili.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F03-bilibili.rkmod) | enhancement | 拜托，没有广告的哔哩哔哩真的超酷的 | 9 / 15 / 7 | [源](https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/loon/plugin/bilibili.lpx) |
 | 04 | [GitHub Raw Auto CDN](https://raw.githubusercontent.com/wangren12/reka-modules/main/04-surge.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F04-surge.rkmod) | redirect | 将 GitHub Raw 请求自动重定向到 CDN | 0 / 0 / 1 | [源](https://raw.githubusercontent.com/Yuheng0101/X/main/Scripts/GitRawAutoCDN/surge.sgmodule) |
 | 05 | [航旅纵横去广告](https://raw.githubusercontent.com/wangren12/reka-modules/main/05-umetrip.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F05-umetrip.rkmod) | adblock | 精简首页、精简我的页面 | 2 / 2 / 1 | [源](https://raw.githubusercontent.com/xingjiu29/Umetrip/refs/heads/main/umetrip.plugin) |
-| 06 | [中国联通小组件](https://raw.githubusercontent.com/wangren12/reka-modules/main/06-chinaunicom.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F06-chinaunicom.rkmod) | enhancement | 打开中国联通 App 余量页或微信「余量查询」页查询一次即可自动读取｜更新时间：2026-11-22 10:30（北京时间） | 0 / 0 / 3 | [源](https://raw.githubusercontent.com/moyuzaime/egern/main/ChinaUnicom/ChinaUnicom.yaml) |
+| 06 | [中国联通小组件（Egern 原模块）](https://raw.githubusercontent.com/wangren12/reka-modules/main/egern/06-chinaunicom.yaml) | enhancement | 打开中国联通 App 余量页或微信「余量查询」页查询一次即可自动读取（含小组件，Reka 无小组件能力，保留 Egern 原文件） | - | [源](https://raw.githubusercontent.com/moyuzaime/egern/main/ChinaUnicom/ChinaUnicom.yaml) |
 | 07 | [美团App 12.67.403](https://raw.githubusercontent.com/wangren12/reka-modules/main/07-mt.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F07-mt.rkmod) | adblock | 美团去广告：拦截广告规则并清理首页、信息流广告（MT.js）。 | 46 / 2 / 8 | [源](https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MT.snippet) |
 | 08 | [中国联通去广告@ddgksf2013 应用净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/08-chinaunicomads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F08-chinaunicomads.rkmod) | adblock | 中国联通 App 去广告：清理开屏与首页广告数据。 | 1 / 10 / 0 | [源](https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/ChinaUnicomAds.conf) |
 | 09 | [毒奶特供(2026年12月01日更新)](https://raw.githubusercontent.com/wangren12/reka-modules/main/09-adblock4limbo.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F09-adblock4limbo.rkmod) | adblock | 毒奶特供网页去广告脚本：移除各类影视、ACG、小说、漫画网站的弹窗与视频广告，适配 Quantumult X / Surge / Loon / Stash / 油猴。 | 0 / 52 / 78 | [源](https://raw.githubusercontent.com/limbopro/Adblock4limbo/main/Adblock4limbo.conf) |
 | 10 | [知乎去广告@ddgksf2013 应用全面净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/10-zhihu-ads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F10-zhihu-ads.rkmod) | adblock | 知乎去广告：拦截广告接口并清理首页、回答页的推广卡片（zhihu.ads.js）。 | 0 / 27 / 18 | [源](https://ddgksf2013.top/scripts/zhihu.ads.js) |
 | 11 | [小红书功能增强@ddgksf2013 屏蔽首页信息流Video](https://raw.githubusercontent.com/wangren12/reka-modules/main/11-xiaohongshublockvideo.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F11-xiaohongshublockvideo.rkmod) | enhancement | 小红书信息流净化：用 jq 移除首页信息流中的视频（Video）内容。 | 0 / 1 / 0 | [源](https://ddgksf2013.top/rewrite/XiaoHongShuBlockVideo.conf) |
-| 12 | [哔哩主题](https://raw.githubusercontent.com/wangren12/reka-modules/main/12-bilitheme.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F12-bilitheme.rkmod) | theme | 哔哩主题：在官方装扮商城详情页点顶栏衣服图标，一键注入主题皮肤、加载动画、开屏画面与空间头图。 | 0 / 0 / 2 | [源](https://bili-theme.66617173.xyz/BiliTheme.yaml) |
+| 12 | [哔哩主题](https://raw.githubusercontent.com/wangren12/reka-modules/main/12-bilitheme.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F12-bilitheme.rkmod) | theme | 哔哩主题：在官方装扮商城详情页点顶栏衣服图标，一键注入主题皮肤、加载动画、开屏画面与空间头图。 | 0 / 0 / 4 | [源](https://bili-theme.66617173.xyz/BiliTheme.yaml) |
 | 13 | [高德地图去广告@ddgksf2013 应用净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/13-amapads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F13-amapads.rkmod) | adblock | 高德地图去广告：清理开屏、搜索与首页广告（amdc.js / amap.js）。 | 1 / 8 / 10 | [源](https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/AmapAds.conf) |
 | 14 | [Spotify Premium](https://raw.githubusercontent.com/wangren12/reka-modules/main/14-spotify.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F14-spotify.rkmod) | adblock | 转自 Reukix/ukix(2026-11-11)：适配 Spotify 9.1.98 Nebula / Remote Config 接口及 Casita 首页去广告。启用后请重登 Spotify。 | 2 / 5 / 4 | [源](https://raw.githubusercontent.com/SIJULY/egern-radar/main/spotify.sgmodule) |
 | 15 | [Google重定向功能增强@DivineEngine 将.cn重定向至.com](https://raw.githubusercontent.com/wangren12/reka-modules/main/15-general.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F15-general.rkmod) | redirect | Google 重定向增强：把 google.cn / g.cn 302 到 google.com。 | 0 / 1 / 0 | [源](https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/Html/General.conf) |
@@ -59,11 +58,11 @@ python3 validate.py            # 校验仓库里的全部 .rkmod（默认扫脚�
 | 20 | [X(Twitter)网页版去广告](https://raw.githubusercontent.com/wangren12/reka-modules/main/20-xwebads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F20-xwebads.rkmod) | adblock | 移除网页版 X (Twitter) 广告。 | 0 / 0 / 1 | [源](https://cdn.jsdelivr.net/gh/fmz200/wool_scripts@refs/heads/main/Surge/module/XWebAds.module) |
 | 21 | [Apple证书屏蔽验证](https://raw.githubusercontent.com/wangren12/reka-modules/main/21-antirevoke.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F21-antirevoke.rkmod) | security | 精准屏蔽 Apple p12证书验证，让已过期证书能够继续使用 | 17 / 0 / 0 | [源](https://raw.githubusercontent.com/salem-2007/apple-cert-block/main/AntiRevoke.plugin) |
 | 22 | [Google人机功能增强@NobyDa 解决Google搜索人机验证](https://raw.githubusercontent.com/wangren12/reka-modules/main/22-googlecaptcha.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F22-googlecaptcha.rkmod) | enhancement | Google 人机验证增强：减轻反复验证（Google_CAPTCHA.js）。 | 0 / 0 / 1 | [源](https://raw.githubusercontent.com/NobyDa/Script/master/QuantumultX/Snippet/GoogleCAPTCHA.snippet) |
-| 23 | [Sub-Store](https://raw.githubusercontent.com/wangren12/reka-modules/main/23-egern.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F23-egern.rkmod) | tool | Sub-Store：自建订阅转换服务（mitm sub.store），并附带定时同步脚本（cron 55 23 * * *）。 | 0 / 0 / 3 | [源](https://raw.githubusercontent.com/sub-store-org/Sub-Store/refs/heads/master/config/Egern.yaml) |
+| 23 | [Sub-Store](https://raw.githubusercontent.com/wangren12/reka-modules/main/23-egern.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F23-egern.rkmod) | tool | Sub-Store：自建订阅转换服务（mitm sub.store），并附带定时同步脚本（cron 55 23 * * *）。 | 0 / 0 / 4 | [源](https://raw.githubusercontent.com/sub-store-org/Sub-Store/refs/heads/master/config/Egern.yaml) |
 | 24 | [微信功能增强@zZPiglet 微信110解锁被屏蔽的URL](https://raw.githubusercontent.com/wangren12/reka-modules/main/24-unblockurlinwechat.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F24-unblockurlinwechat.rkmod) | enhancement | 解除微信链接拦截：改写 weixin110 拦截页（weixin110.js）。 | 0 / 0 / 1 | [源](https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/UnblockURLinWeChat.conf) |
 | 25 | [X(Twitter)网页版去广告](https://raw.githubusercontent.com/wangren12/reka-modules/main/25-xwebads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F25-xwebads.rkmod) | adblock | 移除网页版 X (Twitter) 广告。 | 0 / 0 / 1 | [源](https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Surge/module/XWebAds.module) |
 | 26 | [闲鱼去广告@ddgksf2013 应用净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/26-goofishads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F26-goofishads.rkmod) | adblock | 闲鱼去广告：清理首页、搜索与信息流广告。 | 1 / 13 / 1 | [源](https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/GoofishAds.conf) |
-| 27 | [Skip Proxy And Real-IP Lists](https://raw.githubusercontent.com/wangren12/reka-modules/main/27-skip-proxy-lists.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F27-skip-proxy-lists.rkmod) | network | 跳过部分应用的代理检测与真实 IP 检测。 | 1 / 0 / 0 | [源](https://raw.githubusercontent.com/mieqq/mieqq/master/skip-proxy-lists.sgmodule) |
+| 27 | [Skip Proxy And Real-IP Lists](https://raw.githubusercontent.com/wangren12/reka-modules/main/27-skip-proxy-lists.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F27-skip-proxy-lists.rkmod) | network | 跳过部分应用的代理检测与真实 IP 检测。 | 11 / 0 / 0 | [源](https://raw.githubusercontent.com/mieqq/mieqq/master/skip-proxy-lists.sgmodule) |
 | 28 | [CAD快速看图](https://raw.githubusercontent.com/wangren12/reka-modules/main/28-cadreader.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F28-cadreader.rkmod) | enhancement | CAD快速看图：重写 cad.everdrawing.com 的 VIP 校验接口。 | 0 / 0 / 1 | [源](https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/CADReader.sgmodule) |
 | 29 | [YouTube去广告隐藏Shorts版@Aioneas](https://raw.githubusercontent.com/wangren12/reka-modules/main/29-youtube-aioneas-hide-shorts.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F29-youtube-aioneas-hide-shorts.rkmod) | adblock | 基于稳定版，仅额外尝试隐藏 Shorts 相关 UI；不满意可切回稳定版 | 0 / 5 / 1 | [源](https://raw.githubusercontent.com/Aioneas/Surge/main/Module/youtube.aioneas.hide-shorts.sgmodule) |
 | 30 | [什么值得买去广告@ddgksf2013 应用净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/30-smzdmads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F30-smzdmads.rkmod) | adblock | 什么值得买去广告：清理开屏、首页与好价列表广告。 | 0 / 3 / 10 | [源](https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/SmzdmAds.conf) |
@@ -80,10 +79,10 @@ python3 validate.py            # 校验仓库里的全部 .rkmod（默认扫脚�
 | 41 | [12306去广告@ddgksf2013 应用净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/41-12306.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F41-12306.rkmod) | adblock | 12306 去广告（12306.js）。 | 0 / 0 / 1 | [源](https://raw.githubusercontent.com/ddgksf2013/Scripts/master/12306.js) |
 | 42 | [酷安去广告@ddgksf2013 应用净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/42-coolapk.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F42-coolapk.rkmod) | adblock | 酷安去广告：清理信息流与评论中的推广内容。 | 0 / 1 / 6 | [源](https://raw.githubusercontent.com/ddgksf2013/Scripts/master/coolapk.js) |
 | 43 | [Keep去广告@ddgksf2013 应用净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/43-keepads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F43-keepads.rkmod) | adblock | Keep 去广告：清理开屏与信息流广告。 | 0 / 14 / 3 | [源](https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/KeepAds.conf) |
-| 44 | [小红书去广告@ddgksf2013 去广告去水印](https://raw.githubusercontent.com/wangren12/reka-modules/main/44-xiaohongshuads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F44-xiaohongshuads.rkmod) | adblock | 小红书去广告：清理瀑布流与笔记中的推广内容（redbook.ads.js）。 | 0 / 9 / 17 | [源](https://ddgksf2013.top/rewrite/XiaoHongShuAds.conf) |
-| 45 | [百度地图去广告@ddgksf2013 应用净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/45-bdmap-ads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F45-bdmap-ads.rkmod) | adblock | 百度地图去广告：清理开屏与首页广告。 | 0 / 10 / 0 | [源](https://ddgksf2013.top/scripts/bdmap.ads.js) |
+| 44 | [小红书去广告@ddgksf2013 去广告去水印](https://raw.githubusercontent.com/wangren12/reka-modules/main/44-xiaohongshuads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F44-xiaohongshuads.rkmod) | adblock | 小红书去广告：清理瀑布流与笔记中的推广内容（redbook.ads.js）。 | 0 / 9 / 16 | [源](https://ddgksf2013.top/rewrite/XiaoHongShuAds.conf) |
+| 45 | [百度地图去广告@ddgksf2013 应用净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/45-bdmap-ads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F45-bdmap-ads.rkmod) | adblock | 百度地图去广告：清理开屏与首页广告。 | 0 / 9 / 0 | [源](https://ddgksf2013.top/scripts/bdmap.ads.js) |
 | 46 | [百度网盘去广告@ddgksf2013 应用净化](https://raw.githubusercontent.com/wangren12/reka-modules/main/46-bdpan-ads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F46-bdpan-ads.rkmod) | adblock | 百度网盘去广告：移除启动页、首页横幅与弹窗。 | 0 / 12 / 3 | [源](https://ddgksf2013.top/scripts/bdpan.ads.js) |
-| 47 | [墨鱼去开屏2.0去广告@ddgksf2013 已抓包400余应用去开屏](https://raw.githubusercontent.com/wangren12/reka-modules/main/47-startupads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F47-startupads.rkmod) | adblock | 通用开屏广告拦截：数百条开屏接口拒绝规则 + 广告字典脚本。 | 6 / 470 / 32 | [源](https://ddgksf2013.top/rewrite/StartUpAds.conf) |
+| 47 | [墨鱼去开屏2.0去广告@ddgksf2013 已抓包400余应用去开屏](https://raw.githubusercontent.com/wangren12/reka-modules/main/47-startupads.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F47-startupads.rkmod) | adblock | 通用开屏广告拦截：数百条开屏接口拒绝规则 + 广告字典脚本。 | 6 / 468 / 27 | [源](https://ddgksf2013.top/rewrite/StartUpAds.conf) |
 | 48 | [墨鱼手记页一键添加模块](https://raw.githubusercontent.com/wangren12/reka-modules/main/48-scripthub-egern.rkmod) · [安装](reka://install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwangren12%2Freka-modules%2Fmain%2F48-scripthub-egern.rkmod) | tool | Tab栏显示Egern，代表网页变身成功，即可一键添加模块 | 1 / 0 / 2 | [源](https://ddgksf2013.top/module/ScriptHub.Egern.sgmodule) |
 
 ## 说明

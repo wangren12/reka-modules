@@ -21,20 +21,20 @@ arguments:
     type: string
     default: Sub-Store Sync
   sync_disabled:
-    type: string
-    default: 'False'
+    type: bool
+    default: false
   produce:
     type: string
     default: Sub-Store Produce
   produce_disabled:
-    type: string
-    default: 'True'
+    type: bool
+    default: true
   produce_cronexp:
     type: string
     default: 50 */6 * * *
   sync_success_notify:
     type: string
-    default: 'True'
+    default: 'true'
   produce_sub:
     type: string
     default: sub1,sub2
@@ -65,7 +65,8 @@ scripts:
     pattern: ^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info)))
     requires-body: true
     timeout: 900
-    argument: cors=https://sub-store.vercel.app,http://substore.stash,https://substore.stash,https://sub.xream.eu.org
+    max-body-size: 999999999
+    argument: cors={{arg.cors}}
   - id: s2
     name: Sub-Store Simple
     on: http-request
@@ -74,12 +75,23 @@ scripts:
     pattern: ^https?:\/\/sub\.store
     requires-body: true
     timeout: 900
-    argument: cors=https://sub-store.vercel.app,http://substore.stash,https://substore.stash,https://sub.xream.eu.org
+    max-body-size: 999999999
+    argument: cors={{arg.cors}}
   - id: s3
-    name: Sub-Store Sync
+    name: "{{arg.sync}}"
     on: cron
     api: legacy
     source: src3
+    enabled: "!$arg.sync_disabled"
     timeout: 900
-    cron: 55 23 * * *
-    argument: sync_success_notify=True
+    cron: "{{arg.cronexp}}"
+    argument: sync_success_notify={{arg.sync_success_notify}}
+  - id: s4
+    name: "{{arg.produce}}"
+    on: cron
+    api: legacy
+    source: src3
+    enabled: "!$arg.produce_disabled"
+    timeout: 900
+    cron: "{{arg.produce_cronexp}}"
+    argument: sub={{arg.produce_sub}}&col={{arg.produce_col}}

@@ -23,7 +23,7 @@ mitm:
     - ddgksf2013.top
   auto-quic-block: true
 rules:
-  - AND,((DOMAIN-SUFFIX,ddgksf2013.top),(PROTOCOL,QUIC)),reject
+  - AND,((DOMAIN-SUFFIX,ddgksf2013.top),(PROTOCOL,QUIC)),reject-drop
 script-sources:
   src1:
     url: https://ddgksf2013.top/scripts/web.egern.js

@@ -46,7 +46,7 @@ scripts:
     pattern: ^https://m\.pinduoduo\.net/
     requires-body: false
     timeout: 5
-    argument: capture=false&coupon=true
+    argument: capture={{arg.capture}}&coupon={{arg.coupon}}
   - id: s2
     name: 拼多多-接口
     on: http-request
@@ -55,7 +55,7 @@ scripts:
     pattern: ^https://api\.pinduoduo\.com/api/
     requires-body: false
     timeout: 5
-    argument: capture=false&coupon=true
+    argument: capture={{arg.capture}}&coupon={{arg.coupon}}
   - id: s3
     name: 拼多多-移动端
     on: http-request
@@ -64,22 +64,22 @@ scripts:
     pattern: ^https://mobile\.yangkeduo\.com/
     requires-body: false
     timeout: 5
-    argument: capture=false&coupon=true
+    argument: capture={{arg.capture}}&coupon={{arg.coupon}}
   - id: s4
     name: 拼多多-每日打卡
     on: cron
     api: legacy
     source: src1
     timeout: 100
-    cron: 18 8 * * *
-    argument: coupon=true
+    cron: $arg.cron_time
+    argument: coupon={{arg.coupon}}
   - id: s5
     name: 拼多多-手动打卡
     on: generic
     api: legacy
     source: src1
     timeout: 100
-    argument: coupon=true
+    argument: coupon={{arg.coupon}}
   - id: s6
     name: 拼多多-消费券回执
     on: http-response
@@ -89,11 +89,18 @@ scripts:
     requires-body: true
     max-body-size: 1048576
     timeout: 5
-    argument: observe=true
+    argument: observe={{arg.observe}}
   - id: s7
     name: 拼多多-检查状态
     on: generic
     api: legacy
     source: src2
     timeout: 5
-    argument: capture=false&coupon=true
+    argument: capture={{arg.capture}}&coupon={{arg.coupon}}
+  - id: s8
+    name: 拼多多-消费券进度
+    on: generic
+    api: legacy
+    source: src1
+    timeout: 25
+    argument: mode=coupon

@@ -24,12 +24,23 @@ arguments:
   offshelf:
     type: string
     default: 'true'
+  playicon:
+    type: string
+    default: 'true'
+  thumbup:
+    type: string
+    default: 'true'
 mitm:
   enabled: true
   hostnames:
+    - grpc.biliapi.net
     - app.bilibili.com
     - www.bilibili.com
     - api.bilibili.com
+    - app.biliapi.net
+    - grpc.bilibili.com
+    - grpc.biliapi.com
+    - app.biliapi.com
   auto-quic-block: true
 script-sources:
   src1:
@@ -45,7 +56,30 @@ scripts:
     pattern: ^https?:\/\/(www\.bilibili\.com\/h5\/mall\/(digital-card\/home|suit\/detail)|app\.bilibili\.com\/x\/(resource\/show\/skin|v2\/space|v2\/splash\/brand\/list)|api\.bilibili\.com\/x\/garb\/vas\/search)(\/|\?|$)
     requires-body: true
     timeout: 10
-    argument: spaceBg=true&splashBg=true&offShelf=true
+    max-body-size: 524288
+    argument: spaceBg={{arg.spacebg}}&splashBg={{arg.splashbg}}&offShelf={{arg.offshelf}}
+  - id: s3
+    name: BiliTheme.progress
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.viewunite\.v1\.View\/View$
+    requires-body: true
+    binary-body-mode: true
+    max-body-size: -1
+    timeout: 10
+    argument: playIcon={{arg.playicon}}&thumbup={{arg.thumbup}}
+  - id: s4
+    name: BiliTheme.thumbup
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/(grpc|app)\.bili(bili\.com|api\.(net|com))\/bilibili\.app\.dynamic\.v2\.Dynamic\/(DynAll|DynVideo|DynAllPersonal|DynVideoPersonal|DynSpace|DynDetail)$
+    requires-body: true
+    binary-body-mode: true
+    max-body-size: -1
+    timeout: 10
+    argument: thumbup={{arg.thumbup}}
   - id: s2
     name: BiliTheme.api
     on: http-request
@@ -54,3 +88,4 @@ scripts:
     pattern: ^https?:\/\/app\.bilibili\.com\/settings\/theme(\/|\?|$)
     requires-body: true
     timeout: 15
+    max-body-size: 65536

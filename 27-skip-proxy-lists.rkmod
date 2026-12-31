@@ -13,5 +13,21 @@ meta:
   platforms:
     - ios
     - macos
+dns:
+  fake-ip-filter:
+    - easy-login.10099.com.cn
+    - "*-update.xoyocdn.com"
+    - id6.me
+    - open.e.189.cn
 rules:
+  - DOMAIN,www.baidu.com,direct
+  - DOMAIN,yunbusiness.ccb.com,direct
+  - DOMAIN,wxh.wo.cn,direct
+  - DOMAIN,gate.lagou.com,direct
+  - DOMAIN,www.abchina.com.cn,direct
+  - DOMAIN,www.shanbay.com,direct
+  - DOMAIN,login-service.mobile-bank.psbc.com,direct
+  - DOMAIN,mobile-bank.psbc.com,direct
+  - DOMAIN,id6.me,direct
+  - DOMAIN,www.163.com,direct
   - DOMAIN,msmp.abchina.com.cn,reject

@@ -915,9 +915,6 @@ http-rewrites:
   - match: ^https?:\/\/superapp\.xgimi\.com\/api/v1\/app\/ad\/configs\?_sort=createdAt:Adesc
     action: reject
     response: '200'
-  - match: ;^https?:\/\/mgw\.mpaas\.cn-hangzhou\.aliyuncs\.com\/mgw\.htm
-    action: reject
-    response: '200'
   - match: ^https?:\/\/adv\.ccb\.com\/ebda\/ctm_adv
     action: reject
     response: '200'
@@ -1785,9 +1782,6 @@ http-rewrites:
   - match: ^https?:\/\/.*zongheng\.com\/iosapi\/system\/startup
     action: reject
     response: '200'
-  - match: ;^https?:\/\/app\.mval\.qq\.com\/go\/mlol_news\/recommend_feeds
-    action: reject
-    response: '200'
   - match: ^https?:\/\/api\.zcool\.com\.cn\/.*common\/open-screen
     action: reject
     response: '200'
@@ -2022,14 +2016,6 @@ scripts:
     pattern: ^https?:\/\/gg\.caixin\.com\/s\?z=caixin&op=1&c=3362
     requires-body: true
     timeout: 10
-  - id: s10
-    name: BahamutAnimeAds
-    on: http-response
-    api: legacy
-    source: src10
-    pattern: ;^https:\/\/api\.gamer\.com\.tw\/mobile_app\/anime\/v\d\/(token|m3u8).php\?
-    requires-body: true
-    timeout: 10
   - id: s11
     name: fly
     on: http-response
@@ -2044,14 +2030,6 @@ scripts:
     api: legacy
     source: src12
     pattern: ^https?:\/\/.*umetrip\.com\.cn\/gateway\/api\/umetrip\/native$
-    requires-body: false
-    timeout: 10
-  - id: s13
-    name: 'hanglvzongheng #2'
-    on: http-response
-    api: legacy
-    source: src12
-    pattern: ;^https?:\/\/114\.115\.217\.129\/gateway\/api\/umetrip\/native$
     requires-body: false
     timeout: 10
   - id: s14
@@ -2142,22 +2120,6 @@ scripts:
     pattern: ^https?:\/\/apps\.teamair\.cn\/app\/version
     requires-body: true
     timeout: 10
-  - id: s25
-    name: spotify-proto
-    on: http-response
-    api: legacy
-    source: src23
-    pattern: ;^https:\/\/spclient\.wg\.spotify\.com\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)$
-    requires-body: true
-    timeout: 10
-  - id: s26
-    name: spotify-json
-    on: http-request
-    api: legacy
-    source: src24
-    pattern: ;^https:\/\/spclient\.wg\.spotify\.com\/(artistview\/v1\/artist|album-entity-view\/v2\/album)\/
-    requires-body: false
-    timeout: 10
   - id: s27
     name: shunfeng_json
     on: http-response
@@ -2188,14 +2150,6 @@ scripts:
     api: legacy
     source: src1
     pattern: ^https?:\/\/apiproxy\.zuche\.com\/resource\/cardes\/toufang\/marketing
-    requires-body: true
-    timeout: 10
-  - id: s31
-    name: weixin110
-    on: http-response
-    api: legacy
-    source: src28
-    pattern: ;^https\:\/\/(weixin110\.qq|security.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?
     requires-body: true
     timeout: 10
   - id: s32

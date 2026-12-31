@@ -179,11 +179,3 @@ scripts:
     pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/trending
     requires-body: true
     timeout: 10
-  - id: s17
-    name: 'redbook.ads #17'
-    on: http-response
-    api: legacy
-    source: src1
-    pattern: ;^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/comment\/list
-    requires-body: true
-    timeout: 10

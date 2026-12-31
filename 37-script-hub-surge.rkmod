@@ -50,7 +50,7 @@ scripts:
     pattern: ^https?:\/\/script\.hub\/file\/_start_\/.+type=(?:qx-rewrite|surge-module|shadowrocket-module|loon-plugin|all-module)
     requires-body: false
     timeout: 300
-    argument: Notify=开启通知
+    argument: Notify={{arg.notify}}
   - id: s3
     name: 'Script Hub: 规则集转换'
     on: http-request
@@ -59,7 +59,7 @@ scripts:
     pattern: ^https?:\/\/script\.hub\/file\/_start_\/.+type=rule-set
     requires-body: false
     timeout: 300
-    argument: Notify=开启通知
+    argument: Notify={{arg.notify}}
   - id: s4
     name: 'Script Hub: 脚本转换'
     on: http-request

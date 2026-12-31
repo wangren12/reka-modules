@@ -23,9 +23,6 @@ mitm:
     - ugc.map.baidu.com
   auto-quic-block: true
 http-rewrites:
-  - match: ;^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui.*qt=rgc
-    action: reject
-    response: '200'
   - match: ^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui.*qt=hw
     action: reject
     response: '200'

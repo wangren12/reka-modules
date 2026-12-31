@@ -172,7 +172,7 @@ def check(path):
             continue
         if set(v) - {"url", "sha256", "interval", "code", "entry"}:
             errs.append(f"script-sources.{k} 未知键 {sorted(set(v))}")
-        if not str(v.get("url", "")).startswith(("http://", "https://")):
+        if not v.get("code") and not str(v.get("url", "")).startswith(("http://", "https://")):
             errs.append(f"script-sources.{k}.url 非法: {v.get('url')}")
 
     ids = set()

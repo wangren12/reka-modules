@@ -29,5 +29,5 @@ scripts:
     api: legacy
     source: src1
     pattern: ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList
-    requires-body: false
+    requires-body: true
     timeout: 10
