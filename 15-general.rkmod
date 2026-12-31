@@ -1,12 +1,24 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.15-general"
-  name: "Google重定向功能增强@DivineEngine 将.cn重定向至.com"
+  id: wangren12.reka-modules.15-general
+  name: Google重定向功能增强@DivineEngine 将.cn重定向至.com
+  description: Google 重定向增强：把 google.cn / g.cn 302 到 google.com。
+  version: 2.0.0
+  icon: globe
+  category: redirect
+  tags:
+    - google
+    - redirect
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "www.google.cn"
+    - www.google.cn
+  auto-quic-block: true
 http-rewrites:
-  - match: "^https?:\\/\\/(www.)?(g|google)\\.cn"
-    action: 302
-    target: "https://www.google.com"
+  - match: ^https?:\/\/(www.)?(g|google)\.cn
+    action: '302'
+    target: https://www.google.com

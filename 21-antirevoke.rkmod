@@ -1,32 +1,42 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.21-antirevoke"
-  name: "Apple证书屏蔽验证"
-  desc: "精准屏蔽 Apple p12证书验证，让已过期证书能够继续使用"
-  author: "Salem"
-  homepage: "https://github.com/salem-2007/apple-cert-block"
-  icon: "https://cdn.jsdelivr.net/gh/salem-2007/apple-cert-block@main/icon.png"
+  id: wangren12.reka-modules.21-antirevoke
+  name: Apple证书屏蔽验证
+  description: 精准屏蔽 Apple p12证书验证，让已过期证书能够继续使用
+  version: 2.0.0
+  author: Salem
+  homepage: https://github.com/salem-2007/apple-cert-block
+  icon: checkmark.shield
+  category: security
+  tags:
+    - apple
+    - certificate
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "ocsp.apple.com"
-    - "ocsp2.apple.com"
-    - "valid.apple.com"
+    - ocsp.apple.com
+    - ocsp2.apple.com
+    - valid.apple.com
+  auto-quic-block: true
 rules:
-  - "DOMAIN,ocsp.apple.com,reject"
-  - "DOMAIN,ocsp2.apple.com,reject"
-  - "DOMAIN,valid.apple.com,reject"
-  - "DOMAIN,ppq.apple.com,reject"
-  - "DOMAIN,ppq-ext.v.aaplimg.com,reject"
-  - "DOMAIN,crl.apple.com,reject"
-  - "DOMAIN,certs.apple.com,reject"
-  - "DOMAIN,ocsp.digicert.com,reject"
-  - "DOMAIN,ocsp.digicert.cn,reject"
-  - "DOMAIN,crl3.digicert.com,reject"
-  - "DOMAIN,crl4.digicert.com,reject"
-  - "DOMAIN,ocsp.entrust.net,reject"
-  - "DOMAIN,crl.entrust.net,reject"
-  - "DOMAIN,ocsp.sectigo.com,reject"
-  - "DOMAIN,crl.sectigo.com,reject"
-  - "DOMAIN,ocsp.usertrust.com,reject"
-  - "DOMAIN,crl.usertrust.com,reject"
+  - DOMAIN,ocsp.apple.com,reject
+  - DOMAIN,ocsp2.apple.com,reject
+  - DOMAIN,valid.apple.com,reject
+  - DOMAIN,ppq.apple.com,reject
+  - DOMAIN,ppq-ext.v.aaplimg.com,reject
+  - DOMAIN,crl.apple.com,reject
+  - DOMAIN,certs.apple.com,reject
+  - DOMAIN,ocsp.digicert.com,reject
+  - DOMAIN,ocsp.digicert.cn,reject
+  - DOMAIN,crl3.digicert.com,reject
+  - DOMAIN,crl4.digicert.com,reject
+  - DOMAIN,ocsp.entrust.net,reject
+  - DOMAIN,crl.entrust.net,reject
+  - DOMAIN,ocsp.sectigo.com,reject
+  - DOMAIN,crl.sectigo.com,reject
+  - DOMAIN,ocsp.usertrust.com,reject
+  - DOMAIN,crl.usertrust.com,reject

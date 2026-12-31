@@ -1,87 +1,99 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.02-pdddk"
-  name: "拼多多打卡 · 可配置版"
-  desc: "百亿补贴会员打卡和消费券进度。每 6 小时检查适配脚本更新。可独立查询、提醒兑换，在 App 内完成浏览后提示点亮结果。"
-  author: "TG@ZenMoFiShi / Patato-H"
+  id: wangren12.reka-modules.02-pdddk
+  name: 拼多多打卡 · 可配置版
+  description: 百亿补贴会员打卡和消费券进度。每 6 小时检查适配脚本更新。可独立查询、提醒兑换，在 App 内完成浏览后提示点亮结果。
+  version: 2.0.0
+  author: TG@ZenMoFiShi / Patato-H
+  icon: bag
+  category: enhancement
+  tags:
+    - pinduoduo
+    - checkin
+    - script
+  platforms:
+    - ios
+    - macos
 arguments:
   cron_time:
     type: string
-    default: "18 8 * * *"
+    default: 18 8 * * *
   capture:
     type: string
-    default: "false"
+    default: 'false'
   coupon:
     type: string
-    default: "true"
+    default: 'true'
 mitm:
+  enabled: true
   hostnames:
-    - "m.pinduoduo.net"
-    - "api.pinduoduo.com"
-    - "mobile.yangkeduo.com"
+    - m.pinduoduo.net
+    - api.pinduoduo.com
+    - mobile.yangkeduo.com
+  auto-quic-block: true
 script-sources:
   src1:
-    url: "https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js"
+    url: https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js
   src2:
-    url: "https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk-status.js"
+    url: https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk-status.js
 scripts:
   - id: s1
-    name: "拼多多-网页"
-    on: "http-request"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https://m\\.pinduoduo\\.net/"
+    name: 拼多多-网页
+    on: http-request
+    api: legacy
+    source: src1
+    pattern: ^https://m\.pinduoduo\.net/
     requires-body: false
     timeout: 5
-    argument: "capture=false&coupon=true"
+    argument: capture=false&coupon=true
   - id: s2
-    name: "拼多多-接口"
-    on: "http-request"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https://api\\.pinduoduo\\.com/api/"
+    name: 拼多多-接口
+    on: http-request
+    api: legacy
+    source: src1
+    pattern: ^https://api\.pinduoduo\.com/api/
     requires-body: false
     timeout: 5
-    argument: "capture=false&coupon=true"
+    argument: capture=false&coupon=true
   - id: s3
-    name: "拼多多-移动端"
-    on: "http-request"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https://mobile\\.yangkeduo\\.com/"
+    name: 拼多多-移动端
+    on: http-request
+    api: legacy
+    source: src1
+    pattern: ^https://mobile\.yangkeduo\.com/
     requires-body: false
     timeout: 5
-    argument: "capture=false&coupon=true"
+    argument: capture=false&coupon=true
   - id: s4
-    name: "拼多多-每日打卡"
-    on: "cron"
-    api: "legacy"
-    source: "src1"
-    cronexp: "18 8 * * *"
+    name: 拼多多-每日打卡
+    on: cron
+    api: legacy
+    source: src1
     timeout: 100
-    argument: "coupon=true"
+    cron: 18 8 * * *
+    argument: coupon=true
   - id: s5
-    name: "拼多多-手动打卡"
-    on: "generic"
-    api: "legacy"
-    source: "src1"
+    name: 拼多多-手动打卡
+    on: generic
+    api: legacy
+    source: src1
     timeout: 100
-    argument: "coupon=true"
+    argument: coupon=true
   - id: s6
-    name: "拼多多-消费券回执"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https://m\\.pinduoduo\\.net/proxy/api/api/brand-sega/(?:special-sale-coupon/index|light-up/(?:start_task|end_task))(?:\\?|$)"
+    name: 拼多多-消费券回执
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https://m\.pinduoduo\.net/proxy/api/api/brand-sega/(?:special-sale-coupon/index|light-up/(?:start_task|end_task))(?:\?|$)
     requires-body: true
-    max-size: 1048576
+    max-body-size: 1048576
     timeout: 5
-    argument: "observe=true"
+    argument: observe=true
   - id: s7
-    name: "拼多多-检查状态"
-    on: "generic"
-    api: "legacy"
-    source: "src2"
+    name: 拼多多-检查状态
+    on: generic
+    api: legacy
+    source: src2
     timeout: 5
-    argument: "capture=false&coupon=true"
+    argument: capture=false&coupon=true

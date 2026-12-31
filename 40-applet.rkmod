@@ -1,77 +1,91 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.40-applet"
-  name: "微信小程序去广告@ddgksf2013 去广告解锁内容隐藏"
+  id: wangren12.reka-modules.40-applet
+  name: 微信小程序去广告@ddgksf2013 去广告解锁内容隐藏
+  description: 微信小程序去广告。
+  version: 2.0.0
+  icon: square.grid.2x2
+  category: adblock
+  tags:
+    - wechat
+    - applet
+    - adblock
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "api.blibee.com"
-    - "ucmp.sf-express.com"
-    - "www.bbkj.work"
-    - "wx.wxqqurl.cn"
-    - "wp3.lobdol.cn"
-    - "awg.enmonster.com"
-    - "mp.weixin.qq.com"
-    - "wx.mygolbs.com"
-    - "jabi.coding.net"
-    - "api.bspapp.com"
-    - "3dd0be8a-54fe-43ff-a0e7-f670c4f20432.bspapp.com"
-    - "*.tslt.xyz"
-    - "g.syshhc.top"
-    - "c.jxjt888.top"
-    - "www.laoguikeji.cn"
-    - "qj.bpojie.com"
-    - "b.tslt.xyz"
-    - "m.xgjyouhui.com"
-    - "www.freeheikeji.cn"
-    - "xcx.xianbaow.com"
-    - "*.smkj33.top"
-    - "*.ddly666.top"
-    - "hkj178.com"
-    - "a.jxjt888.top"
-    - "lysl2020.com"
-    - "www.i3zh.com"
-    - "iosoi.cn"
-    - "jt.jxjt888.top"
-    - "gjsx.vip"
-    - "d.syshhc.top"
-    - "gz.gongzijx.com"
-    - "tvapp.guilaile.cn"
-    - "www.benbenfx.xyz"
-    - "4thdimension.top"
-    - "tan.ipnas.ltd"
+    - api.blibee.com
+    - ucmp.sf-express.com
+    - www.bbkj.work
+    - wx.wxqqurl.cn
+    - wp3.lobdol.cn
+    - awg.enmonster.com
+    - mp.weixin.qq.com
+    - wx.mygolbs.com
+    - jabi.coding.net
+    - api.bspapp.com
+    - 3dd0be8a-54fe-43ff-a0e7-f670c4f20432.bspapp.com
+    - '*.tslt.xyz'
+    - g.syshhc.top
+    - c.jxjt888.top
+    - www.laoguikeji.cn
+    - qj.bpojie.com
+    - b.tslt.xyz
+    - m.xgjyouhui.com
+    - www.freeheikeji.cn
+    - xcx.xianbaow.com
+    - '*.smkj33.top'
+    - '*.ddly666.top'
+    - hkj178.com
+    - a.jxjt888.top
+    - lysl2020.com
+    - www.i3zh.com
+    - iosoi.cn
+    - jt.jxjt888.top
+    - gjsx.vip
+    - d.syshhc.top
+    - gz.gongzijx.com
+    - tvapp.guilaile.cn
+    - www.benbenfx.xyz
+    - 4thdimension.top
+    - tan.ipnas.ltd
+  auto-quic-block: true
 http-rewrites:
-  - match: "^https?:\\/\\/api\\.blibee\\.com\\/cvsnotify-api\\/cvs\\/notify\\/app\\/banner\\/v\\d+$"
+  - match: ^https?:\/\/api\.blibee\.com\/cvsnotify-api\/cvs\/notify\/app\/banner\/v\d+$
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/ucmp\\.sf-express\\.com\\/proxy\\/operation-platform\\/info-flow-adver\\/query$"
+    response: '200'
+  - match: ^https?:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query$
     action: reject
-    response: 200
+    response: '200'
 body-rewrites:
-  - match: "^(http|https):\\/\\/mp\\.weixin\\.qq\\.com\\/mp\\/getappmsgad"
+  - match: ^(http|https):\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad
     phase: response
     replace:
-      - pattern: "advertisement"
-        value: "ddgksf2013"
+      - pattern: advertisement
+        value: ddgksf2013
 script-sources:
   src1:
-    url: "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/zhangshanggongjiao.js"
+    url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/zhangshanggongjiao.js
   src2:
-    url: "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/applet.js"
+    url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/applet.js
 scripts:
   - id: s1
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/wx\\.mygolbs\\.com\\/WxBusServer\\/ApiData\\.do"
+    name: zhangshanggongjiao
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/wx\.mygolbs\.com\/WxBusServer\/ApiData\.do
     requires-body: true
     timeout: 10
   - id: s2
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src2"
-    pattern: "^(https?://)?([a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\\.)+[a-zA-Z]{2,}(:\\d+)?/wp-json/[a-zA-Z0-9_-]+/(mp\\/)?v\\d/posts"
+    name: applet
+    on: http-response
+    api: legacy
+    source: src2
+    pattern: ^(https?://)?([a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\.)+[a-zA-Z]{2,}(:\d+)?/wp-json/[a-zA-Z0-9_-]+/(mp\/)?v\d/posts
     requires-body: true
     timeout: 10

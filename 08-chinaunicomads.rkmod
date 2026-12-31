@@ -1,40 +1,52 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.08-chinaunicomads"
-  name: "中国联通去广告@ddgksf2013 应用净化"
+  id: wangren12.reka-modules.08-chinaunicomads
+  name: 中国联通去广告@ddgksf2013 应用净化
+  description: 中国联通 App 去广告：清理开屏与首页广告数据。
+  version: 2.0.0
+  icon: antenna.radiowaves.left.and.right
+  category: adblock
+  tags:
+    - chinaunicom
+    - adblock
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "m.client.10010.com"
-    - "img.client.10010.com"
+    - m.client.10010.com
+    - img.client.10010.com
+  auto-quic-block: true
 rules:
-  - "DOMAIN-SUFFIX,ad.10010.com,reject"
+  - DOMAIN-SUFFIX,ad.10010.com,reject
 http-rewrites:
-  - match: "^https?:\\/\\/m\\.client\\.10010\\.com\\/mobileserviceimportant\\/customer\\/querySmartServicekhd.htm"
+  - match: ^https?:\/\/m\.client\.10010\.com\/mobileserviceimportant\/customer\/querySmartServicekhd.htm
     action: reject
-  - match: "^https?:\\/\\/m\\.client\\.10010\\.com\\/clientIndex\\/api\\/v1\\/index\\/queryIndexExclusiveOffers"
+  - match: ^https?:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexExclusiveOffers
     action: reject
-  - match: "^https?:\\/\\/img\\.client\\.10010\\.com\\/homejingxuan12\\/js\\/(pubuliu|1homeView)"
+  - match: ^https?:\/\/img\.client\.10010\.com\/homejingxuan12\/js\/(pubuliu|1homeView)
     action: reject
 body-rewrites:
-  - match: "^https?:\\/\\/m\\.client\\.10010\\.com\\/search_service\\/search\\/searchScrollWord"
+  - match: ^https?:\/\/m\.client\.10010\.com\/search_service\/search\/searchScrollWord
     phase: response
-    jq: ".[\"113000004\"]=[]"
-  - match: "^https?:\\/\\/m\\.client\\.10010\\.com\\/clientIndex\\/homefusion\\/fuInter"
+    jq: .["113000004"]=[]
+  - match: ^https?:\/\/m\.client\.10010\.com\/clientIndex\/homefusion\/fuInter
     phase: response
-    jq: "del(.[\"HomeFusion.backGroundQuery\"], .[\"HomeFusion.bottomLabel\"].bottomMallKey)"
-  - match: "^https?:\\/\\/m\\.client\\.10010\\.com\\/clientMyPage\\/v\\d\\/api\\/myWallet"
+    jq: del(.["HomeFusion.backGroundQuery"], .["HomeFusion.bottomLabel"].bottomMallKey)
+  - match: ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/myWallet
     phase: response
-    jq: ".data={}"
-  - match: "^https?:\\/\\/m\\.client\\.10010\\.com\\/clientMyPage\\/v\\d\\/api\\/myPoints"
+    jq: .data={}
+  - match: ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/myPoints
     phase: response
-    jq: ".data={}"
-  - match: "^https?:\\/\\/m\\.client\\.10010\\.com\\/clientMyPage\\/v\\d\\/api\\/myColorfulRingtone"
+    jq: .data={}
+  - match: ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/myColorfulRingtone
     phase: response
-    jq: ".data={}"
-  - match: "^https?:\\/\\/m\\.client\\.10010\\.com\\/clientMyPage\\/v\\d\\/api\\/newUserInfo"
+    jq: .data={}
+  - match: ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/newUserInfo
     phase: response
-    jq: ".data={}"
-  - match: "^https?:\\/\\/m\\.client\\.10010\\.com\\/clientMyPage\\/v\\d\\/api\\/getDeviceInfo"
+    jq: .data={}
+  - match: ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v\d\/api\/getDeviceInfo
     phase: response
-    jq: ".data={}"
+    jq: .data={}

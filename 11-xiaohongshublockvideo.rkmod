@@ -1,12 +1,25 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.11-xiaohongshublockvideo"
-  name: "小红书功能增强@ddgksf2013 屏蔽首页信息流Video"
+  id: wangren12.reka-modules.11-xiaohongshublockvideo
+  name: 小红书功能增强@ddgksf2013 屏蔽首页信息流Video
+  description: 小红书信息流净化：用 jq 移除首页信息流中的视频（Video）内容。
+  version: 2.0.0
+  icon: video.slash
+  category: enhancement
+  tags:
+    - xiaohongshu
+    - feed
+    - jq
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "*.xiaohongshu.com"
+    - '*.xiaohongshu.com'
+  auto-quic-block: true
 body-rewrites:
-  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api/sns/v\\d/(homefeed|localfeed)"
+  - match: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api/sns/v\d/(homefeed|localfeed)
     phase: response
-    jq: ".data |= map(select(.type == \"normal\"))"
+    jq: .data |= map(select(.type == "normal"))

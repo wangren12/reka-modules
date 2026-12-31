@@ -1,75 +1,85 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.23-egern"
-  name: "Sub-Store"
-  desc: "同步配置的定时 cronexp: 55 23 * * *"
-  icon: "https://raw.githubusercontent.com/cc63/ICON/main/Sub-Store.png"
+  id: wangren12.reka-modules.23-egern
+  name: Sub-Store
+  description: Sub-Store：自建订阅转换服务（mitm sub.store），并附带定时同步脚本（cron 55 23 * * *）。
+  version: 2.0.0
+  icon: arrow.triangle.2.circlepath
+  category: tool
+  tags:
+    - sub-store
+    - subscription
+  platforms:
+    - ios
+    - macos
 arguments:
   cronexp:
     type: string
-    default: "55 23 * * *"
+    default: 55 23 * * *
   sync:
     type: string
-    default: "Sub-Store Sync"
+    default: Sub-Store Sync
   sync_disabled:
     type: string
-    default: "False"
+    default: 'False'
   produce:
     type: string
-    default: "Sub-Store Produce"
+    default: Sub-Store Produce
   produce_disabled:
     type: string
-    default: "True"
+    default: 'True'
   produce_cronexp:
     type: string
-    default: "50 */6 * * *"
+    default: 50 */6 * * *
   sync_success_notify:
     type: string
-    default: "True"
+    default: 'True'
   produce_sub:
     type: string
-    default: "sub1,sub2"
+    default: sub1,sub2
   produce_col:
     type: string
-    default: "col1,col2"
+    default: col1,col2
   cors:
     type: string
-    default: "https://sub-store.vercel.app,http://substore.stash,https://substore.stash,https://sub.xream.eu.org"
+    default: https://sub-store.vercel.app,http://substore.stash,https://substore.stash,https://sub.xream.eu.org
 mitm:
+  enabled: true
   hostnames:
-    - "sub.store"
+    - sub.store
+  auto-quic-block: true
 script-sources:
   src1:
-    url: "https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js"
+    url: https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js
   src2:
-    url: "https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js"
+    url: https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js
   src3:
-    url: "https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js"
+    url: https://github.com/sub-store-org/Sub-Store/releases/latest/download/cron-sync-artifacts.min.js
 scripts:
   - id: s1
-    name: "Sub-Store Core"
-    on: "http-request"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/sub\\.store\\/((download)|api\\/(preview|sync|(utils\\/node-info)))"
+    name: Sub-Store Core
+    on: http-request
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info)))
     requires-body: true
     timeout: 900
-    argument: "cors=https://sub-store.vercel.app,http://substore.stash,https://substore.stash,https://sub.xream.eu.org"
+    argument: cors=https://sub-store.vercel.app,http://substore.stash,https://substore.stash,https://sub.xream.eu.org
   - id: s2
-    name: "Sub-Store Simple"
-    on: "http-request"
-    api: "legacy"
-    source: "src2"
-    pattern: "^https?:\\/\\/sub\\.store"
+    name: Sub-Store Simple
+    on: http-request
+    api: legacy
+    source: src2
+    pattern: ^https?:\/\/sub\.store
     requires-body: true
     timeout: 900
-    argument: "cors=https://sub-store.vercel.app,http://substore.stash,https://substore.stash,https://sub.xream.eu.org"
+    argument: cors=https://sub-store.vercel.app,http://substore.stash,https://substore.stash,https://sub.xream.eu.org
   - id: s3
-    name: "Sub-Store Sync"
-    on: "cron"
-    api: "legacy"
-    source: "src3"
-    cronexp: "55 23 * * *"
+    name: Sub-Store Sync
+    on: cron
+    api: legacy
+    source: src3
     timeout: 900
-    argument: "sync_success_notify=True"
+    cron: 55 23 * * *
+    argument: sync_success_notify=True

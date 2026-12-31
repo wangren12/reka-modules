@@ -1,20 +1,33 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.41-12306"
-  name: "12306去广告@ddgksf2013 应用净化"
+  id: wangren12.reka-modules.41-12306
+  name: 12306去广告@ddgksf2013 应用净化
+  description: 12306 去广告（12306.js）。
+  version: 2.0.0
+  icon: tram
+  category: adblock
+  tags:
+    - '12306'
+    - adblock
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "ad.12306.cn"
+    - ad.12306.cn
+  auto-quic-block: true
 script-sources:
   src1:
-    url: "https://github.com/ddgksf2013/Scripts/raw/master/12306.js"
+    url: https://github.com/ddgksf2013/Scripts/raw/master/12306.js
 scripts:
   - id: s1
-    name: "script-analyze-echo-response"
-    on: "http-request"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/ad\\.12306\\.cn\\/ad\\/ser\\/getAdList"
+    name: '12306'
+    on: http-request
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList
     requires-body: false
     timeout: 10

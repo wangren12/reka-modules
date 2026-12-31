@@ -1,247 +1,260 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.10-zhihu-ads"
-  name: "知乎去广告@ddgksf2013 应用全面净化"
+  id: wangren12.reka-modules.10-zhihu-ads
+  name: 知乎去广告@ddgksf2013 应用全面净化
+  description: 知乎去广告：拦截广告接口并清理首页、回答页的推广卡片（zhihu.ads.js）。
+  version: 2.0.0
+  icon: questionmark.bubble
+  category: adblock
+  tags:
+    - zhihu
+    - adblock
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "118.89.204.198"
-    - "103.41.167.237"
-    - "2402:4e00:1200:ed00:0:9089:6dac:96b6"
-    - "www.zhihu.com"
-    - "api.zhihu.com"
-    - "page-info.zhihu.com"
-    - "zhuanlan.zhihu.com"
-    - "appcloud2.zhihu.com"
-    - "m-cloud.zhihu.com"
-    - "103.41.167.236"
-    - "103.41.167.234"
-    - "103.41.167.235"
-    - "103.41.167.226"
+    - 118.89.204.198
+    - 103.41.167.237
+    - 2402:4e00:1200:ed00:0:9089:6dac:96b6
+    - www.zhihu.com
+    - api.zhihu.com
+    - page-info.zhihu.com
+    - zhuanlan.zhihu.com
+    - appcloud2.zhihu.com
+    - m-cloud.zhihu.com
+    - 103.41.167.236
+    - 103.41.167.234
+    - 103.41.167.235
+    - 103.41.167.226
+  auto-quic-block: true
 http-rewrites:
-  - match: "^https?:\\/\\/118\\.89\\.204\\.198"
+  - match: ^https?:\/\/118\.89\.204\.198
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/103\\.41\\.167\\.237"
+    response: '200'
+  - match: ^https?:\/\/103\.41\.167\.237
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/2402:4e00:1200:ed00:0:9089:6dac:96b6"
+    response: '200'
+  - match: ^https?:\/\/2402:4e00:1200:ed00:0:9089:6dac:96b6
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/ab\\/api\\/v1\\/products\\/zhihu\\/platforms\\/ios\\/config"
+    response: '200'
+  - match: ^https?:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/brand\\/question\\/\\d+/card\\?"
-    action: reject
-    response: dict
-  - match: "^https?:\\/\\/www\\.zhihu\\.com\\/api\\/v\\d+\\/brand\\/question/\\d+/card\\?"
+    response: '200'
+  - match: ^https?:\/\/api\.zhihu\.com\/brand\/question\/\d+/card\?
     action: reject
     response: dict
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/moments\\/tab_v2"
+  - match: ^https?:\/\/www\.zhihu\.com\/api\/v\d+\/brand\/question/\d+/card\?
     action: reject
     response: dict
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/(notifications\\/v\\d\\/count)"
+  - match: ^https?:\/\/api\.zhihu\.com\/moments\/tab_v2
     action: reject
     response: dict
-  - match: "^https?:\\/\\/www\\.zhihu\\.com\\/api\\/v\\d\\/answers\\/\\d+\\/recommendations"
+  - match: ^https?:\/\/api\.zhihu\.com\/(notifications\/v\d\/count)
     action: reject
     response: dict
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/me\\/guides"
+  - match: ^https?:\/\/www\.zhihu\.com\/api\/v\d\/answers\/\d+\/recommendations
     action: reject
     response: dict
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/moments\\/recent"
+  - match: ^https?:\/\/api\.zhihu\.com\/me\/guides
     action: reject
     response: dict
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/api\\/v4\\/ecom_data\\/config"
+  - match: ^https?:\/\/api\.zhihu\.com\/moments\/recent
     action: reject
     response: dict
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/content-distribution-core\\/bubble\\/common\\/settings"
+  - match: ^https?:\/\/api\.zhihu\.com\/api\/v4\/ecom_data\/config
     action: reject
     response: dict
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/feed\\/render\\/revisit\\/current_reading"
+  - match: ^https?:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/settings
     action: reject
     response: dict
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/feed\\/render\\/revisit\\/tag_config"
+  - match: ^https?:\/\/api\.zhihu\.com\/feed\/render\/revisit\/current_reading
     action: reject
     response: dict
-  - match: "^https?:\\/\\/.*zhihu\\.com\\/commercial_api"
+  - match: ^https?:\/\/api\.zhihu\.com\/feed\/render\/revisit\/tag_config
     action: reject
     response: dict
-  - match: "^https?:\\/\\/.*zhihu\\.com\\/ad-style-service\\/request"
-    action: reject
-  - match: "^https?:\\/\\/www\\.zhihu\\.com\\/api\\/v\\d\\/articles\\/\\d+\\/recommendation"
+  - match: ^https?:\/\/.*zhihu\.com\/commercial_api
     action: reject
     response: dict
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/api\\/v4\\/profile\\/cards"
+  - match: ^https?:\/\/.*zhihu\.com\/ad-style-service\/request
+    action: reject
+  - match: ^https?:\/\/www\.zhihu\.com\/api\/v\d\/articles\/\d+\/recommendation
     action: reject
     response: dict
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/drama\\/hot-drama-list"
-    action: reject
-  - match: "^https?:\\/\\/www\\.zhihu\\.com\\/api\\/v4\\/topics\\/rank_list\\/question\\/\\d+\\/related"
-    action: reject
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/commercial_api\\/app_float_layer"
-    action: reject
-  - match: "^https?:\\/\\/www\\.zhihu\\.com\\/api\\/v4\\/search\\/related_queries\\/answer\\/"
+  - match: ^https?:\/\/api\.zhihu\.com\/api\/v4\/profile\/cards
     action: reject
     response: dict
-  - match: "^http:\\/\\/[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+){1,4}(:\\d+)?\\/v2\\/resolv"
+  - match: ^https?:\/\/api\.zhihu\.com\/drama\/hot-drama-list
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.zhihu\\.com\\/root\\/window"
+  - match: ^https?:\/\/www\.zhihu\.com\/api\/v4\/topics\/rank_list\/question\/\d+\/related
+    action: reject
+  - match: ^https?:\/\/api\.zhihu\.com\/commercial_api\/app_float_layer
+    action: reject
+  - match: ^https?:\/\/www\.zhihu\.com\/api\/v4\/search\/related_queries\/answer\/
     action: reject
     response: dict
-  - match: "^https?:\\/\\/www\\.zhihu\\.com\\/appview\\/v\\d\\/zhmore"
+  - match: ^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/v2\/resolv
     action: reject
-    response: 200
+    response: '200'
+  - match: ^https?:\/\/api\.zhihu\.com\/root\/window
+    action: reject
+    response: dict
+  - match: ^https?:\/\/www\.zhihu\.com\/appview\/v\d\/zhmore
+    action: reject
+    response: '200'
 body-rewrites:
-  - match: "^https?:\\/\\/.*zhihu.com\\/(answers|articles)\\/v\\d"
+  - match: ^https?:\/\/.*zhihu.com\/(answers|articles)\/v\d
     phase: response
-    jq: ".third_business |= del(.related_queries, .ring)"
+    jq: .third_business |= del(.related_queries, .ring)
 script-sources:
   src1:
-    url: "https://ddgksf2013.top/scripts/zhihu.ads.js"
+    url: https://ddgksf2013.top/scripts/zhihu.ads.js
 scripts:
   - id: s1
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/unlimited/go/my_card"
+    name: 'zhihu.ads #1'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/unlimited/go/my_card
     requires-body: true
     timeout: 10
   - id: s2
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/commercial_api.*launch_v2"
+    name: 'zhihu.ads #2'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/commercial_api.*launch_v2
     requires-body: true
     timeout: 10
   - id: s3
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/people/self$"
+    name: 'zhihu.ads #3'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/people/self$
     requires-body: true
     timeout: 10
   - id: s4
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/topstory\\/recommend"
+    name: 'zhihu.ads #4'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/topstory\/recommend
     requires-body: true
     timeout: 10
   - id: s5
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/search\\/preset_words"
+    name: 'zhihu.ads #5'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/search\/preset_words
     requires-body: true
     timeout: 10
   - id: s6
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/search\\/recommend_query"
+    name: 'zhihu.ads #6'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/search\/recommend_query
     requires-body: true
     timeout: 10
   - id: s7
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/bazaar\\/vip_tab\\/tabs"
+    name: 'zhihu.ads #7'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/tabs
     requires-body: true
     timeout: 10
   - id: s8
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/v2\\/topstory\\/hot-lists"
+    name: 'zhihu.ads #8'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists
     requires-body: true
     timeout: 10
   - id: s9
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/bazaar\\/vip_tab\\/header"
+    name: 'zhihu.ads #9'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header
     requires-body: true
     timeout: 10
   - id: s10
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/next-data"
+    name: 'zhihu.ads #10'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/next-data
     requires-body: true
     timeout: 10
   - id: s11
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/next-render"
+    name: 'zhihu.ads #11'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/next-render
     requires-body: true
     timeout: 10
   - id: s12
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/(v4\\/)?questions\\/\\d+\\/feeds"
+    name: 'zhihu.ads #12'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/(v4\/)?questions\/\d+\/feeds
     requires-body: true
     timeout: 10
   - id: s13
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/www\\.zhihu\\.com\\/appview\\/v2\\/answer\\/"
+    name: 'zhihu.ads #13'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/www\.zhihu\.com\/appview\/v2\/answer\/
     requires-body: true
     timeout: 10
   - id: s14
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/bazaar\\/vip_tab\\/modules"
+    name: 'zhihu.ads #14'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/modules
     requires-body: true
     timeout: 10
   - id: s15
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/user-credit\\/basis"
+    name: 'zhihu.ads #15'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/user-credit\/basis
     requires-body: true
     timeout: 10
   - id: s16
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/notifications\\/v3\\/(message|timeline\\/entry\\/system_message)"
+    name: 'zhihu.ads #16'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/notifications\/v3\/(message|timeline\/entry\/system_message)
     requires-body: true
     timeout: 10
   - id: s17
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.zhihu\\.com\\/moments_v3"
+    name: 'zhihu.ads #17'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.zhihu\.com\/moments_v3
     requires-body: true
     timeout: 10
   - id: s18
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "https://api.zhihu.com/search/hot_search"
+    name: 'zhihu.ads #18'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: https://api.zhihu.com/search/hot_search
     requires-body: true
     timeout: 10

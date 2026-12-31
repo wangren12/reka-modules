@@ -1,82 +1,95 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.43-keepads"
-  name: "Keep去广告@ddgksf2013 应用净化"
+  id: wangren12.reka-modules.43-keepads
+  name: Keep去广告@ddgksf2013 应用净化
+  description: Keep 去广告：清理开屏与信息流广告。
+  version: 2.0.0
+  icon: figure.run
+  category: adblock
+  tags:
+    - keep
+    - adblock
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "hc-ssp.sm.cn"
-    - "api.gotokeep.com"
-    - "42.187.199.248"
-    - "kad.gotokeep.com"
+    - hc-ssp.sm.cn
+    - api.gotokeep.com
+    - 42.187.199.248
+    - kad.gotokeep.com
+  auto-quic-block: true
 http-rewrites:
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/guide-webapp\\/v\\d\\/popup\\/getPopUp"
+  - match: ^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/running\\/v\\d\\/home\\/dialog"
+    response: '200'
+  - match: ^https?:\/\/api\.gotokeep\.com\/running\/v\d\/home\/dialog
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/kprime\\/v\\d\\/popups\\/primeGuide"
+    response: '200'
+  - match: ^https?:\/\/api\.gotokeep\.com\/kprime\/v\d\/popups\/primeGuide
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/hc-ssp\\.sm\\.cn"
+    response: '200'
+  - match: ^https?:\/\/hc-ssp\.sm\.cn
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/kad\\.gotokeep\\.com\\/op-engine-webapp\\/v\\d\\/ad"
+    response: '200'
+  - match: ^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api.gotokeep.com/cauchy/growth/init"
+    response: '200'
+  - match: ^https?:\/\/api.gotokeep.com/cauchy/growth/init
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/default\\/keyword\\/list"
+    response: '200'
+  - match: ^https?:\/\/api\.gotokeep\.com\/search\/v\d\/default\/keyword\/list
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/hotword\\/list"
+    response: '200'
+  - match: ^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotword\/list
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/hotHashtag\\/list"
+    response: '200'
+  - match: ^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotHashtag\/list
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/hotCourse\\/list"
+    response: '200'
+  - match: ^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotCourse\/list
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/op-engine-webapp\\/v\\d\\/ad"
+    response: '200'
+  - match: ^https?:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/ads\\/v\\d\\/ads\\/preload"
+    response: '200'
+  - match: ^https?:\/\/api\.gotokeep\.com\/ads\/v\d\/ads\/preload
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/training\\/box\\/config"
+    response: '200'
+  - match: ^https?:\/\/api\.gotokeep\.com\/training\/box\/config
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/api\\.gotokeep\\.com\\/anno\\/v\\d\\/upgrade\\/check"
+    response: '200'
+  - match: ^https?:\/\/api\.gotokeep\.com\/anno\/v\d\/upgrade\/check
     action: reject
-    response: 200
+    response: '200'
 script-sources:
   src1:
-    url: "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/keepStyle.js"
+    url: https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/keepStyle.js
 scripts:
   - id: s1
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.gotokeep\\.com\\/athena\\/v\\d\\/people\\/my$"
+    name: 'keepStyle #1'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my$
     requires-body: true
     timeout: 10
   - id: s2
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.gotokeep\\.com\\/config\\/v\\d\\/basic"
+    name: 'keepStyle #2'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.gotokeep\.com\/config\/v\d\/basic
     requires-body: true
     timeout: 10
   - id: s3
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/api\\.gotokeep\\.com\\/twins\\/v4\\/feed\\/course"
+    name: 'keepStyle #3'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/course
     requires-body: true
     timeout: 10

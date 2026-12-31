@@ -1,37 +1,49 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.48-scripthub-egern"
-  name: "墨鱼手记页一键添加模块"
-  desc: "Tab栏显示Egern，代表网页变身成功，即可一键添加模块"
-  author: "@ddgksf2013 @小白脸 @xream @keywos @ckyb"
+  id: wangren12.reka-modules.48-scripthub-egern
+  name: 墨鱼手记页一键添加模块
+  description: Tab栏显示Egern，代表网页变身成功，即可一键添加模块
+  version: 2.0.0
+  author: '@ddgksf2013 @小白脸 @xream @keywos @ckyb'
+  icon: puzzlepiece
+  category: tool
+  tags:
+    - script-hub
+    - egern
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "script.hub"
-    - "*.script.hub"
-    - "ddgksf2013.top"
+    - script.hub
+    - '*.script.hub'
+    - ddgksf2013.top
+  auto-quic-block: true
 rules:
-  - "AND,((DOMAIN-SUFFIX,ddgksf2013.top),(PROTOCOL,QUIC)),reject"
+  - AND,((DOMAIN-SUFFIX,ddgksf2013.top),(PROTOCOL,QUIC)),reject
 script-sources:
   src1:
-    url: "https://ddgksf2013.top/scripts/web.egern.js"
+    url: https://ddgksf2013.top/scripts/web.egern.js
   src2:
-    url: "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js"
+    url: https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js
 scripts:
   - id: s1
-    name: "网页变身"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/ddgksf2013.top\\/$"
+    name: 网页变身
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/ddgksf2013.top\/$
     requires-body: true
-    max-size: -1
+    max-body-size: -1
     timeout: 3500
   - id: s2
-    name: "脚本转换"
-    on: "http-request"
-    api: "legacy"
-    source: "src2"
-    pattern: "^https?:\\/\\/script\\.hub\\/file\\/_start_\\/.+type=(?:qx-rewrite|surge-module|all-module)"
+    name: 脚本转换
+    on: http-request
+    api: legacy
+    source: src2
+    pattern: ^https?:\/\/script\.hub\/file\/_start_\/.+type=(?:qx-rewrite|surge-module|all-module)
     requires-body: false
     timeout: 300

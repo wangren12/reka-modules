@@ -1,176 +1,189 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.44-xiaohongshuads"
-  name: "小红书去广告@ddgksf2013 去广告去水印"
+  id: wangren12.reka-modules.44-xiaohongshuads
+  name: 小红书去广告@ddgksf2013 去广告去水印
+  description: 小红书去广告：清理瀑布流与笔记中的推广内容（redbook.ads.js）。
+  version: 2.0.0
+  icon: book
+  category: adblock
+  tags:
+    - xiaohongshu
+    - adblock
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "*.xiaohongshu.com"
+    - '*.xiaohongshu.com'
+  auto-quic-block: true
 http-rewrites:
-  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/search\\/notes\\/recommend_info\\?"
+  - match: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/notes\/recommend_info\?
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/system_service\\/splash"
+    response: '200'
+  - match: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/system_service\/splash
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/gslb"
+    response: '200'
+  - match: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/gslb
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/httpdns"
+    response: '200'
+  - match: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/httpdns
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/(tag\\/)?ads"
+    response: '200'
+  - match: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/(tag\/)?ads
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/v\\d+\\/stateReport"
+    response: '200'
+  - match: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/v\d+\/stateReport
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/data\\/native\\/matrix_switches"
+    response: '200'
+  - match: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/data\/native\/matrix_switches
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/user\\/teenager\\/status"
+    response: '200'
+  - match: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/user\/teenager\/status
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/guide\\/home_guide"
+    response: '200'
+  - match: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/guide\/home_guide
     action: reject
-    response: 200
+    response: '200'
 script-sources:
   src1:
-    url: "https://ddgksf2013.top/scripts/redbook.ads.js"
+    url: https://ddgksf2013.top/scripts/redbook.ads.js
 scripts:
   - id: s1
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/note\\/tabfeed"
+    name: 'redbook.ads #1'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/tabfeed
     requires-body: true
     timeout: 10
   - id: s2
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/note\\/video\\/save"
+    name: 'redbook.ads #2'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/video\/save
     requires-body: true
     timeout: 10
   - id: s3
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/note\\/live_photo\\/save"
+    name: 'redbook.ads #3'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/live_photo\/save
     requires-body: true
     timeout: 10
   - id: s4
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/search\\/notes\\?"
+    name: 'redbook.ads #4'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/notes\?
     requires-body: true
     timeout: 10
   - id: s5
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/note\\/widgets"
+    name: 'redbook.ads #5'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/widgets
     requires-body: true
     timeout: 10
   - id: s6
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/note\\/redtube\\?"
+    name: 'redbook.ads #6'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/redtube\?
     requires-body: true
     timeout: 10
   - id: s7
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/note\\/videofeed\\?"
+    name: 'redbook.ads #7'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/videofeed\?
     requires-body: true
     timeout: 10
   - id: s8
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/note\\/feed\\?"
+    name: 'redbook.ads #8'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/feed\?
     requires-body: true
     timeout: 10
   - id: s9
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/note\\/imagefeed"
+    name: 'redbook.ads #9'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/imagefeed
     requires-body: true
     timeout: 10
   - id: s10
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/system_service\\/splash_config"
+    name: 'redbook.ads #10'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/system_service\/splash_config
     requires-body: true
     timeout: 10
   - id: s11
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/homefeed\\?"
+    name: 'redbook.ads #11'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/homefeed\?
     requires-body: true
     timeout: 10
   - id: s12
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/system_service\\/config\\?"
+    name: 'redbook.ads #12'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/system_service\/config\?
     requires-body: true
     timeout: 10
   - id: s13
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/search\\/hot_list"
+    name: 'redbook.ads #13'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/hot_list
     requires-body: true
     timeout: 10
   - id: s14
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/search\\/hint"
+    name: 'redbook.ads #14'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/hint
     requires-body: true
     timeout: 10
   - id: s15
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/homefeed\\/categories"
+    name: 'redbook.ads #15'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/homefeed\/categories
     requires-body: true
     timeout: 10
   - id: s16
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/search\\/trending"
+    name: 'redbook.ads #16'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/search\/trending
     requires-body: true
     timeout: 10
   - id: s17
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: ";^https?:\\/\\/[a-z]+\\.xiaohongshu\\.com\\/api\\/sns\\/v\\d+\\/note\\/comment\\/list"
+    name: 'redbook.ads #17'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ;^https?:\/\/[a-z]+\.xiaohongshu\.com\/api\/sns\/v\d+\/note\/comment\/list
     requires-body: true
     timeout: 10

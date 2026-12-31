@@ -1,23 +1,36 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.38-missav-ads"
-  name: "MissAV网页去广告@ddgksf2013 净化网页"
+  id: wangren12.reka-modules.38-missav-ads
+  name: MissAV网页去广告@ddgksf2013 净化网页
+  description: MissAV 网页去广告（missav.ads.js）。
+  version: 2.0.0
+  icon: eye.slash
+  category: adblock
+  tags:
+    - missav
+    - web
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "missav.live"
-    - "missav.ws"
-    - "missav.ai"
-    - "missav.com"
+    - missav.live
+    - missav.ws
+    - missav.ai
+    - missav.com
+  auto-quic-block: true
 script-sources:
   src1:
-    url: "https://ddgksf2013.top/scripts/missav.ads.js"
+    url: https://ddgksf2013.top/scripts/missav.ads.js
 scripts:
   - id: s1
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/missav\\.(ws|live|com|ai)\\/(?!(.*(api|login|cdn-cgi|verify|auth|captch|(\\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf)))))"
+    name: missav.ads
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/missav\.(ws|live|com|ai)\/(?!(.*(api|login|cdn-cgi|verify|auth|captch|(\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf)))))
     requires-body: true
     timeout: 10

@@ -1,8 +1,17 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.27-skip-proxy-lists"
-  name: "Skip Proxy And Real-IP Lists"
-  desc: "跳过部分应用的代理检测"
+  id: wangren12.reka-modules.27-skip-proxy-lists
+  name: Skip Proxy And Real-IP Lists
+  description: 跳过部分应用的代理检测与真实 IP 检测。
+  version: 2.0.0
+  icon: list.bullet
+  category: network
+  tags:
+    - proxy
+    - detect
+  platforms:
+    - ios
+    - macos
 rules:
-  - "DOMAIN,msmp.abchina.com.cn,reject"
+  - DOMAIN,msmp.abchina.com.cn,reject

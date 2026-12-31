@@ -1,17 +1,27 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.17-imdbapi-redirect-to-tiffara"
-  name: "修复imdbapi.dev"
-  desc: "将 imdbapi.dev 及其所有子域名的请求重定向到 tiffara.com，保留子域名、路径和查询参数"
-  author: "DemoJameson"
-  homepage: "https://github.com/DemoJameson/Proxy.Modules"
-  icon: "https://raw.githubusercontent.com/DemoJameson/Proxy.Modules/main/imdbapi_redirect_to_tiffara/imdb.png"
+  id: wangren12.reka-modules.17-imdbapi-redirect-to-tiffara
+  name: 修复imdbapi.dev
+  description: 将 imdbapi.dev 及其所有子域名的请求重定向到 tiffara.com，保留子域名、路径和查询参数
+  version: 2.0.0
+  author: DemoJameson
+  homepage: https://github.com/DemoJameson/Proxy.Modules
+  icon: film
+  category: redirect
+  tags:
+    - imdb
+    - redirect
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "*.imdbapi.dev"
-    - "imdbapi.dev"
+    - '*.imdbapi.dev'
+    - imdbapi.dev
+  auto-quic-block: true
 http-rewrites:
-  - match: "^https:\\/\\/([^/]*\\.)?imdbapi\\.dev(.*)$"
+  - match: ^https:\/\/([^/]*\.)?imdbapi\.dev(.*)$
     action: header
-    target: "https://$1tiffara.com$2"
+    target: https://$1tiffara.com$2

@@ -1,45 +1,56 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.12-bilitheme"
-  name: "哔哩主题"
-  desc: "进入哔哩哔哩官方装扮商城详情页，点击顶栏右上角衣服图标即可一键注入主题皮肤、加载动画、开屏画面与空间头图，重启哔哩哔哩生效。\n开屏画面装扮注入需在APP「设置-开屏画面设置」中任意勾选12张并保存开启自选模式（仅需操作一次），后续装扮开屏即可全自动生效与随机轮播。部分情况下开屏画面注入不生效，去设置开屏画面重新选12张即可。"
-  icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png"
+  id: wangren12.reka-modules.12-bilitheme
+  name: 哔哩主题
+  description: 哔哩主题：在官方装扮商城详情页点顶栏衣服图标，一键注入主题皮肤、加载动画、开屏画面与空间头图。
+  version: 2.0.0
+  icon: paintbrush
+  category: theme
+  tags:
+    - bilibili
+    - theme
+    - script
+  platforms:
+    - ios
+    - macos
 arguments:
   spacebg:
     type: string
-    default: "true"
+    default: 'true'
   splashbg:
     type: string
-    default: "true"
+    default: 'true'
   offshelf:
     type: string
-    default: "true"
+    default: 'true'
 mitm:
+  enabled: true
   hostnames:
-    - "app.bilibili.com"
-    - "www.bilibili.com"
-    - "api.bilibili.com"
+    - app.bilibili.com
+    - www.bilibili.com
+    - api.bilibili.com
+  auto-quic-block: true
 script-sources:
   src1:
-    url: "https://bili-theme.66617173.xyz/bili-theme.response.js"
+    url: https://bili-theme.66617173.xyz/bili-theme.response.js
   src2:
-    url: "https://bili-theme.66617173.xyz/bili-theme.api.js"
+    url: https://bili-theme.66617173.xyz/bili-theme.api.js
 scripts:
   - id: s1
-    name: "BiliTheme.response"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/(www\\.bilibili\\.com\\/h5\\/mall\\/(digital-card\\/home|suit\\/detail)|app\\.bilibili\\.com\\/x\\/(resource\\/show\\/skin|v2\\/space|v2\\/splash\\/brand\\/list)|api\\.bilibili\\.com\\/x\\/garb\\/vas\\/search)(\\/|\\?|$)"
+    name: BiliTheme.response
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/(www\.bilibili\.com\/h5\/mall\/(digital-card\/home|suit\/detail)|app\.bilibili\.com\/x\/(resource\/show\/skin|v2\/space|v2\/splash\/brand\/list)|api\.bilibili\.com\/x\/garb\/vas\/search)(\/|\?|$)
     requires-body: true
     timeout: 10
-    argument: "spaceBg=true&splashBg=true&offShelf=true"
+    argument: spaceBg=true&splashBg=true&offShelf=true
   - id: s2
-    name: "BiliTheme.api"
-    on: "http-request"
-    api: "legacy"
-    source: "src2"
-    pattern: "^https?:\\/\\/app\\.bilibili\\.com\\/settings\\/theme(\\/|\\?|$)"
+    name: BiliTheme.api
+    on: http-request
+    api: legacy
+    source: src2
+    pattern: ^https?:\/\/app\.bilibili\.com\/settings\/theme(\/|\?|$)
     requires-body: true
     timeout: 15

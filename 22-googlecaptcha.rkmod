@@ -1,20 +1,33 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.22-googlecaptcha"
-  name: "Google人机功能增强@NobyDa 解决Google搜索人机验证"
+  id: wangren12.reka-modules.22-googlecaptcha
+  name: Google人机功能增强@NobyDa 解决Google搜索人机验证
+  description: Google 人机验证增强：减轻反复验证（Google_CAPTCHA.js）。
+  version: 2.0.0
+  icon: checkmark.seal
+  category: enhancement
+  tags:
+    - google
+    - captcha
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "www.google.com*"
+    - www.google.com*
+  auto-quic-block: true
 script-sources:
   src1:
-    url: "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Google_CAPTCHA.js"
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Google_CAPTCHA.js
 scripts:
   - id: s1
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https:\\/\\/www\\.google\\.com(?:\\.[a-z]+|)\\/(?:search\\?(?:|.+?&)q=|$)"
+    name: Google_CAPTCHA
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https:\/\/www\.google\.com(?:\.[a-z]+|)\/(?:search\?(?:|.+?&)q=|$)
     requires-body: true
     timeout: 10

@@ -1,27 +1,37 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.35-boxjs-rewrite-surge"
-  name: "BoxJs"
-  desc: "http://boxjs.com"
-  author: "ChavyLeung"
-  homepage: "https://docs.boxjs.app/"
-  icon: "https://raw.githubusercontent.com/chavyleung/scripts/master/box/icons/BoxJs.png"
+  id: wangren12.reka-modules.35-boxjs-rewrite-surge
+  name: BoxJs
+  description: BoxJs：脚本与订阅管理面板（boxjs.com / boxjs.net）。
+  version: 2.0.0
+  author: ChavyLeung
+  homepage: https://docs.boxjs.app/
+  icon: shippingbox
+  category: tool
+  tags:
+    - boxjs
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "boxjs.com"
-    - "boxjs.net"
-    - "*.boxjs.com"
-    - "*.boxjs.net"
+    - boxjs.com
+    - boxjs.net
+    - '*.boxjs.com'
+    - '*.boxjs.net'
+  auto-quic-block: true
 script-sources:
   src1:
-    url: "https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js"
+    url: https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js
 scripts:
   - id: s1
-    name: "Rewrite: BoxJs"
-    on: "http-request"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/(.+\\.)?boxjs\\.(com|net)"
+    name: 'Rewrite: BoxJs'
+    on: http-request
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/(.+\.)?boxjs\.(com|net)
     requires-body: true
     timeout: 120

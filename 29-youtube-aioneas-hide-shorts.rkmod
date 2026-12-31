@@ -1,59 +1,70 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.29-youtube-aioneas-hide-shorts"
-  name: "YouTube去广告隐藏Shorts版@Aioneas"
-  desc: "基于稳定版，仅额外尝试隐藏 Shorts 相关 UI；不满意可切回稳定版"
-  author: "DivineEngine + app2smile + Maasea + ddgksf2013 + Aioneas"
-  homepage: "https://github.com/Aioneas/Surge"
-  icon: "https://raw.githubusercontent.com/Aioneas/Surge/main/Icon/YouTube.png"
+  id: wangren12.reka-modules.29-youtube-aioneas-hide-shorts
+  name: YouTube去广告隐藏Shorts版@Aioneas
+  description: 基于稳定版，仅额外尝试隐藏 Shorts 相关 UI；不满意可切回稳定版
+  version: 2.0.0
+  author: DivineEngine + app2smile + Maasea + ddgksf2013 + Aioneas
+  homepage: https://github.com/Aioneas/Surge
+  icon: play.rectangle
+  category: adblock
+  tags:
+    - youtube
+    - shorts
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "-redirector*.googlevideo.com"
-    - "*.googlevideo.com"
-    - "www.youtube.com"
-    - "s.youtube.com"
-    - "youtubei.googleapis.com"
+    - -redirector*.googlevideo.com
+    - '*.googlevideo.com'
+    - www.youtube.com
+    - s.youtube.com
+    - youtubei.googleapis.com
+  auto-quic-block: true
 http-rewrites:
-  - match: "(^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+)"
-    action: 302
-    target: "$1$2$3"
+  - match: (^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+)
+    action: '302'
+    target: $1$2$3
 map-local:
-  - match: "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?!(dclk_video_ads|videoplayback\\?)).+&oad"
+  - match: ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad
     data-type: text
+    data: ' '
     status-code: 200
-    data: " "
-  - match: "^https?:\\/\\/(www|s)\\.youtube\\.com\\/api\\/stats\\/ads"
+  - match: ^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads
     data-type: text
+    data: ' '
     status-code: 200
-    data: " "
-  - match: "^https?:\\/\\/(www|s)\\.youtube\\.com\\/(pagead|ptracking)"
+  - match: ^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking)
     data-type: text
+    data: ' '
     status-code: 200
-    data: " "
-  - match: "^https?:\\/\\/s\\.youtube\\.com\\/api\\/stats\\/qoe\\?adcontext"
+  - match: ^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext
     data-type: text
+    data: ' '
     status-code: 200
-    data: " "
 script-sources:
   src1:
-    url: "https://raw.githubusercontent.com/Aioneas/Surge/main/Script/youtube.response.js"
+    url: https://raw.githubusercontent.com/Aioneas/Surge/main/Script/youtube.response.js
 scripts:
   - id: s1
-    name: "youtube.response"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/(browse|next|player|search|reel\\/reel_watch_sequence|guide|account\\/get_setting|get_watch)"
-    argument-type: "object"
+    name: youtube.response
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch)
     requires-body: true
     binary-body-mode: true
-    max-size: -1
+    max-body-size: -1
     timeout: 60
+    argument-type: object
     argument:
-      "lyricLang": "off"
-      "captionLang": "off"
-      "blockUpload": true
-      "blockImmersive": false
-      "blockShorts": true
-      "debug": false
+      lyricLang: off
+      captionLang: off
+      blockUpload: true
+      blockImmersive: false
+      blockShorts: true
+      debug: false

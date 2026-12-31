@@ -1,25 +1,38 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.39-pornhub-ads"
-  name: "Pornhub网页去广告@ddgksf2013 净化网页"
+  id: wangren12.reka-modules.39-pornhub-ads
+  name: Pornhub网页去广告@ddgksf2013 净化网页
+  description: Pornhub 网页去广告（pornhub.ads.js）。
+  version: 2.0.0
+  icon: eye.slash
+  category: adblock
+  tags:
+    - pornhub
+    - web
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "cn.pornhub.com"
-    - "www.pornhub.com"
+    - cn.pornhub.com
+    - www.pornhub.com
+  auto-quic-block: true
 http-rewrites:
-  - match: "^https?:\\/\\/(cn|www)\\.pornhub\\.com\\/_xa\\/ads"
+  - match: ^https?:\/\/(cn|www)\.pornhub\.com\/_xa\/ads
     action: reject
     response: dict
 script-sources:
   src1:
-    url: "https://ddgksf2013.top/scripts/pornhub.ads.js"
+    url: https://ddgksf2013.top/scripts/pornhub.ads.js
 scripts:
   - id: s1
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:/\\/(cn|www)\\.pornhub\\.com\\/(?!(.*(api|login|cdn-cgi|verify|auth|captch|(\\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf)))))"
+    name: pornhub.ads
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:/\/(cn|www)\.pornhub\.com\/(?!(.*(api|login|cdn-cgi|verify|auth|captch|(\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf)))))
     requires-body: true
     timeout: 10

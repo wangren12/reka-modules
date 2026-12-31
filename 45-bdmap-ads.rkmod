@@ -1,43 +1,56 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.45-bdmap-ads"
-  name: "百度地图去广告@ddgksf2013 应用净化"
+  id: wangren12.reka-modules.45-bdmap-ads
+  name: 百度地图去广告@ddgksf2013 应用净化
+  description: 百度地图去广告：清理开屏与首页广告。
+  version: 2.0.0
+  icon: map
+  category: adblock
+  tags:
+    - baidu
+    - map
+    - adblock
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "180.76.76.200"
-    - "newclient.map.baidu.com"
-    - "httpdns.baidubce.com"
-    - "ugc.map.baidu.com"
+    - 180.76.76.200
+    - newclient.map.baidu.com
+    - httpdns.baidubce.com
+    - ugc.map.baidu.com
+  auto-quic-block: true
 http-rewrites:
-  - match: ";^https?:\\/\\/newclient\\.map\\.baidu\\.com\\/client\\/phpui.*qt=rgc"
+  - match: ;^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui.*qt=rgc
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/newclient\\.map\\.baidu\\.com\\/client\\/phpui.*qt=hw"
+    response: '200'
+  - match: ^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui.*qt=hw
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/newclient\\.map\\.baidu\\.com\\/client\\/phpui2\\/\\?qt=ads"
+    response: '200'
+  - match: ^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/newclient\\.map\\.baidu\\.com\\/client\\/crossmarketing"
+    response: '200'
+  - match: ^https?:\/\/newclient\.map\.baidu\.com\/client\/crossmarketing
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/newclient\\.map\\.baidu\\.com\\/client\\/usersystem\\/home\\/dynamic"
+    response: '200'
+  - match: ^https?:\/\/newclient\.map\.baidu\.com\/client\/usersystem\/home\/dynamic
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/newclient\\.map\\.baidu\\.com\\/contributor-bus/bounty/tips"
+    response: '200'
+  - match: ^https?:\/\/newclient\.map\.baidu\.com\/contributor-bus/bounty/tips
     action: reject
-    response: 200
+    response: '200'
 body-rewrites:
-  - match: "^https?:\\/\\/.*map\\.baidu\\.com\\/.*govui\\/rich_content"
+  - match: ^https?:\/\/.*map\.baidu\.com\/.*govui\/rich_content
     phase: response
-    jq: ".data.posts.content=[]"
-  - match: "^https?:\\/\\/httpdns\\.baidubce\\.com"
+    jq: .data.posts.content=[]
+  - match: ^https?:\/\/httpdns\.baidubce\.com
     phase: response
-    jq: ".data[\"newclient.map.baidu.com\"]={}"
-  - match: "^https?:\\/\\/newclient\\.map\\.baidu\\.com\\/usercenter/mine/page"
+    jq: .data["newclient.map.baidu.com"]={}
+  - match: ^https?:\/\/newclient\.map\.baidu\.com\/usercenter/mine/page
     phase: response
-    jq: "del(.data.sport_card, .data.gold, .data.gold_coin_card, .data.shop)"
-  - match: "^https?:\\/\\/newclient\\.map\\.baidu\\.com\\/living/nearby/hot-words\\?"
+    jq: del(.data.sport_card, .data.gold, .data.gold_coin_card, .data.shop)
+  - match: ^https?:\/\/newclient\.map\.baidu\.com\/living/nearby/hot-words\?
     phase: response
-    jq: ".Result.data=[]"
+    jq: .Result.data=[]

@@ -1,23 +1,34 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.20-xwebads"
-  name: "X(Twitter)网页版去广告"
-  desc: "移除网页版 X (Twitter) 广告。"
-  author: "奶思[https://github.com/fmz200]"
-  homepage: "https://github.com/fmz200/wool_scripts"
-  icon: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/X.png"
+  id: wangren12.reka-modules.20-xwebads
+  name: X(Twitter)网页版去广告
+  description: 移除网页版 X (Twitter) 广告。
+  version: 2.0.0
+  author: 奶思[https://github.com/fmz200]
+  homepage: https://github.com/fmz200/wool_scripts
+  icon: bird
+  category: adblock
+  tags:
+    - x
+    - twitter
+    - web
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "x.com"
+    - x.com
+  auto-quic-block: true
 script-sources:
   src1:
-    url: "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js"
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js
 scripts:
   - id: s1
-    name: "X网页版去广告"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/x\\.com\\/i\\/api\\/graphql\\/[^\\/]+\\/(HomeTimeline|HomeLatestTimeline|TweetDetail)"
+    name: X网页版去广告
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail)
     requires-body: true

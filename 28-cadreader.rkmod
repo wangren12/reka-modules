@@ -1,21 +1,32 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.28-cadreader"
-  name: "CAD快速看图"
-  desc: "CAD快速看图"
+  id: wangren12.reka-modules.28-cadreader
+  name: CAD快速看图
+  description: CAD快速看图：重写 cad.everdrawing.com 的 VIP 校验接口。
+  version: 2.0.0
+  icon: ruler
+  category: enhancement
+  tags:
+    - cad
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "cad.everdrawing.com"
+    - cad.everdrawing.com
+  auto-quic-block: true
 script-sources:
   src1:
-    url: "https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/cad.js"
+    url: https://raw.githubusercontent.com/ios151/Rewrite/refs/heads/main/cad.js
 scripts:
   - id: s1
-    name: "CADReader"
-    on: "http-request"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https://cad\\.everdrawing\\.com/(mobile/verifyVip|.*authorize/(verify-vip|query))"
+    name: CADReader
+    on: http-request
+    api: legacy
+    source: src1
+    pattern: ^https://cad\.everdrawing\.com/(mobile/verifyVip|.*authorize/(verify-vip|query))
     requires-body: true
-    max-size: 4096
+    max-body-size: 4096

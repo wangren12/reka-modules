@@ -1,75 +1,89 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.46-bdpan-ads"
-  name: "百度网盘去广告@ddgksf2013 应用净化"
+  id: wangren12.reka-modules.46-bdpan-ads
+  name: 百度网盘去广告@ddgksf2013 应用净化
+  description: 百度网盘去广告：移除启动页、首页横幅与弹窗。
+  version: 2.0.0
+  icon: cloud
+  category: adblock
+  tags:
+    - baidu
+    - pan
+    - adblock
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "pan.baidu.com"
-    - "afd.baidu.com"
+    - pan.baidu.com
+    - afd.baidu.com
+  auto-quic-block: true
 http-rewrites:
-  - match: "^https?:\\/\\/pan\\.baidu\\.com\\/api\\/getconfig"
+  - match: ^https?:\/\/pan\.baidu\.com\/api\/getconfig
     action: reject
     response: dict
-  - match: "^https?:\\/\\/.*baidu\\.com\\/rest\\/.*\\/membership\\/(proxy\\/)?guide"
+  - match: ^https?:\/\/.*baidu\.com\/rest\/.*\/membership\/(proxy\/)?guide
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/pan\\.baidu\\.com\\/act\\/v\\d\\/(bchannel|welfare)\\/list"
+    response: '200'
+  - match: ^https?:\/\/pan\.baidu\.com\/act\/v\d\/(bchannel|welfare)\/list
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/pan\\.baidu\\.com\\/rest\\/.*\\/pcs\\/ad"
+    response: '200'
+  - match: ^https?:\/\/pan\.baidu\.com\/rest\/.*\/pcs\/ad
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/pan\\.baidu\\.com\\/act\\/api\\/activityentry"
+    response: '200'
+  - match: ^https?:\/\/pan\.baidu\.com\/act\/api\/activityentry
     action: reject
-    response: 200
-  - match: "^https:\\/\\/pan\\.baidu\\.com\\/feed\\/hotlist"
+    response: '200'
+  - match: ^https:\/\/pan\.baidu\.com\/feed\/hotlist
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/.*zhangyuyidong\\.cn\\/api\\/zysdk"
+    response: '200'
+  - match: ^https?:\/\/.*zhangyuyidong\.cn\/api\/zysdk
     action: reject
-    response: 200
-  - match: "^https?:\\/\\/pan\\.baidu\\.com\\/api\\/getsyscfg"
+    response: '200'
+  - match: ^https?:\/\/pan\.baidu\.com\/api\/getsyscfg
     action: reject
     response: dict
-  - match: "^https:\\/\\/pan\\.baidu\\.com\\/queryintent\\/queryhint"
+  - match: ^https:\/\/pan\.baidu\.com\/queryintent\/queryhint
     action: reject
-    response: 200
-  - match: "^https:\\/\\/pan\\.baidu\\.com\\/coins\\/center\\/notice"
+    response: '200'
+  - match: ^https:\/\/pan\.baidu\.com\/coins\/center\/notice
     action: reject
-    response: 200
-  - match: "^https:\\/\\/pan\\.baidu\\.com\\/recommend\\/shortseries\\/list"
+    response: '200'
+  - match: ^https:\/\/pan\.baidu\.com\/recommend\/shortseries\/list
     action: reject
     response: dict
 body-rewrites:
-  - match: "^https:\\/\\/pan\\.baidu\\.com\\/api\\/taskscore\\/tasklist"
+  - match: ^https:\/\/pan\.baidu\.com\/api\/taskscore\/tasklist
     phase: response
-    jq: ".result.list=[]"
+    jq: .result.list=[]
 script-sources:
   src1:
-    url: "https://ddgksf2013.top/scripts/bdpan.ads.js"
+    url: https://ddgksf2013.top/scripts/bdpan.ads.js
 scripts:
   - id: s1
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/afd\\.baidu\\.com\\/afd\\/entry"
+    name: 'bdpan.ads #1'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/afd\.baidu\.com\/afd\/entry
     requires-body: true
     timeout: 10
   - id: s2
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https:\\/\\/pan\\.baidu\\.com\\/rest\\/.*\\/membership\\/user\\?method=gamecenter"
+    name: 'bdpan.ads #2'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https:\/\/pan\.baidu\.com\/rest\/.*\/membership\/user\?method=gamecenter
     requires-body: true
     timeout: 10
   - id: s3
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https:\\/\\/pan\\.baidu\\.com\\/feed\\/cardinfos"
+    name: 'bdpan.ads #3'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https:\/\/pan\.baidu\.com\/feed\/cardinfos
     requires-body: true
     timeout: 10

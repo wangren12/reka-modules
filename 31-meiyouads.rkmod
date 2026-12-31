@@ -1,35 +1,47 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.31-meiyouads"
-  name: "美柚去广告@ddgksf2013 全面净化"
+  id: wangren12.reka-modules.31-meiyouads
+  name: 美柚去广告@ddgksf2013 全面净化
+  description: 美柚去广告：清理开屏与信息流广告。
+  version: 2.0.0
+  icon: heart
+  category: adblock
+  tags:
+    - meiyou
+    - adblock
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "sub.seeyouyima.com"
-    - "common.seeyouyima.com"
-    - "users.seeyouyima.com"
-    - "circle.xmseeyouyima.com"
-    - "config-service.seeyouyima.com"
+    - sub.seeyouyima.com
+    - common.seeyouyima.com
+    - users.seeyouyima.com
+    - circle.xmseeyouyima.com
+    - config-service.seeyouyima.com
+  auto-quic-block: true
 rules:
-  - "DOMAIN,jingqi.youzibuy.com,reject"
-  - "DOMAIN,mgo.seeyouyima.com,reject"
-  - "DOMAIN,ad.seeyouyima.com,reject"
-  - "DOMAIN,ad-logs.seeyouyima.com,reject"
-  - "DOMAIN,circle.seeyouyima.com,reject"
-  - "DOMAIN,ab.seeyouyima.com,reject"
+  - DOMAIN,jingqi.youzibuy.com,reject
+  - DOMAIN,mgo.seeyouyima.com,reject
+  - DOMAIN,ad.seeyouyima.com,reject
+  - DOMAIN,ad-logs.seeyouyima.com,reject
+  - DOMAIN,circle.seeyouyima.com,reject
+  - DOMAIN,ab.seeyouyima.com,reject
 http-rewrites:
-  - match: "^https?:\\/\\/common\\.seeyouyima\\.com\\/v\\d\\/conf_list"
+  - match: ^https?:\/\/common\.seeyouyima\.com\/v\d\/conf_list
     action: reject
-  - match: "^https?:\\/\\/config-service\\.seeyouyima\\.com\\/api\\/configs\\/batch"
+  - match: ^https?:\/\/config-service\.seeyouyima\.com\/api\/configs\/batch
     action: reject
-    response: 200
+    response: '200'
 body-rewrites:
-  - match: "^https?:\\/\\/sub\\.seeyouyima\\.com\\/v\\d\\/sub\\/my_vip"
+  - match: ^https?:\/\/sub\.seeyouyima\.com\/v\d\/sub\/my_vip
     phase: response
-    jq: ".data={}"
-  - match: "^https?:\\/\\/users\\.seeyouyima\\.com\\/v\\d\\/wo\\?"
+    jq: .data={}
+  - match: ^https?:\/\/users\.seeyouyima\.com\/v\d\/wo\?
     phase: response
-    jq: "del(.data.circle)"
-  - match: "^https?:\\/\\/circle\\.xmseeyouyima\\.com\\/v\\d\\/feeds_recommend\\?"
+    jq: del(.data.circle)
+  - match: ^https?:\/\/circle\.xmseeyouyima\.com\/v\d\/feeds_recommend\?
     phase: response
-    jq: "del(.data.activity_card)"
+    jq: del(.data.activity_card)

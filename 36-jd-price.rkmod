@@ -1,29 +1,42 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.36-jd-price"
-  name: "京东历史比价功能增强@wf021325 慢慢买获取ck后使用"
+  id: wangren12.reka-modules.36-jd-price
+  name: 京东历史比价功能增强@wf021325 慢慢买获取ck后使用
+  description: 京东历史比价：在商品详情页显示历史价格走势（jd_price.js）。
+  version: 2.0.0
+  icon: cart
+  category: enhancement
+  tags:
+    - jingdong
+    - price
+    - script
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "in.m.jd.com"
-    - "apapia-sqk-weblogic.manmanbuy.com"
+    - in.m.jd.com
+    - apapia-sqk-weblogic.manmanbuy.com
+  auto-quic-block: true
 script-sources:
   src1:
-    url: "https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js"
+    url: https://raw.githubusercontent.com/wf021325/qx/master/js/jd_price.js
 scripts:
   - id: s1
-    name: "script-response-body"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/in\\.m\\.jd\\.com\\/product\\/graphext\\/\\d+\\.html"
+    name: 'jd_price #1'
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/in\.m\.jd\.com\/product\/graphext\/\d+\.html
     requires-body: true
     timeout: 10
   - id: s2
-    name: "script-request-body"
-    on: "http-request"
-    api: "legacy"
-    source: "src1"
-    pattern: "^https?:\\/\\/apapia-sqk-weblogic\\.manmanbuy\\.com\\/baoliao\\/center\\/menu$"
+    name: 'jd_price #2'
+    on: http-request
+    api: legacy
+    source: src1
+    pattern: ^https?:\/\/apapia-sqk-weblogic\.manmanbuy\.com\/baoliao\/center\/menu$
     requires-body: true
     timeout: 10

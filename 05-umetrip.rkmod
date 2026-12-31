@@ -1,43 +1,53 @@
 schema-version: 1
 kind: module
 meta:
-  id: "wangren12.reka-modules.05-umetrip"
-  name: "航旅纵横去广告"
-  desc: "精简首页、精简我的页面"
-  author: "杏九"
-  homepage: "https://t.me/XinG9102"
-  icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/75/f6/da75f662-e6f4-20db-777b-a047ca7dd497/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg"
+  id: wangren12.reka-modules.05-umetrip
+  name: 航旅纵横去广告
+  description: 精简首页、精简我的页面
+  version: 2.0.0
+  author: 杏九
+  homepage: https://t.me/XinG9102
+  icon: airplane
+  category: adblock
+  tags:
+    - umetrip
+    - adblock
+  platforms:
+    - ios
+    - macos
 mitm:
+  enabled: true
   hostnames:
-    - "umerp.umetrip.com"
-    - "umerp.umetrip.com.cn"
-    - "home.umetrip.com"
-    - "bkclient.umetrip.com.cn"
-    - "discardrp.umetrip.com"
-    - "startup.umetrip.com"
-    - "oss.umetrip.com"
-    - "umehome.umetrip.com"
-    - "sns.umetrip.com"
-    - "appmsg.umetrip.com"
+    - umerp.umetrip.com
+    - umerp.umetrip.com.cn
+    - home.umetrip.com
+    - bkclient.umetrip.com.cn
+    - discardrp.umetrip.com
+    - startup.umetrip.com
+    - oss.umetrip.com
+    - umehome.umetrip.com
+    - sns.umetrip.com
+    - appmsg.umetrip.com
+  auto-quic-block: true
 rules:
-  - "DOMAIN,sensors.umetrip.com.cn,reject"
-  - "DOMAIN,analytics.umetrip.com,reject"
+  - DOMAIN,sensors.umetrip.com.cn,reject
+  - DOMAIN,analytics.umetrip.com,reject
 http-rewrites:
-  - match: "^https?:\\/\\/(discardrp|startup)\\.umetrip\\.com\\/gateway\\/api\\/umetrip\\/native"
+  - match: ^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native
     action: reject
-  - match: "^https?:\\/\\/oss\\.umetrip\\.com\\/fs\\/advert\\/polite"
+  - match: ^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite
     action: reject
     response: dict
 script-sources:
   src1:
-    url: "https://raw.githubusercontent.com/xingjiu29/Umetrip/refs/heads/main/umetrip.js?v=4"
+    url: https://raw.githubusercontent.com/xingjiu29/Umetrip/refs/heads/main/umetrip.js?v=4
 scripts:
   - id: s1
-    name: "loon-script"
-    on: "http-response"
-    api: "legacy"
-    source: "src1"
-    pattern: "(?i)^https?:\\/\\/(bkclient|umerp|home|umehome|sns|appmsg)\\.umetrip\\.com(\\.cn)?\\/gateway\\/api\\/umetrip\\/native(?:\\?.*)?$"
+    name: umetrip
+    on: http-response
+    api: legacy
+    source: src1
+    pattern: (?i)^https?:\/\/(bkclient|umerp|home|umehome|sns|appmsg)\.umetrip\.com(\.cn)?\/gateway\/api\/umetrip\/native(?:\?.*)?$
     requires-body: true
     binary-body-mode: true
     timeout: 10
