@@ -25,7 +25,7 @@
 ### 校验
 
 ```sh
-python3 validate.py strict   # 校验 strict/ 下的全部 .rkmod
+python3 validate.py            # 校验仓库里的全部 .rkmod
 ```
 
 ```text
